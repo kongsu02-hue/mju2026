@@ -133,7 +133,7 @@
     if(busy) return;
     $('prize').textContent=cfg.prize||'';
     var left=pool().length;
-    $('go').disabled = left===0 || !connected;
+    $('go').disabled = left===0;
     if(winners.length){ var w=winners[winners.length-1]; showWinner(w.n,false); setMsg(left? '직전 당첨: '+w.n+'번' : '추첨할 번호가 모두 뽑혔습니다',true); }
     else { showIdle(); setMsg(left? '누구나 추첨하기를 누르면 모든 화면에서 함께 추첨됩니다' : '추첨할 번호가 없습니다',true); }
     if(MODE==='host') hostStat();
@@ -182,7 +182,7 @@
         revealTimer=setTimeout(function(){
           if(spinStop) spinStop(); hit(); busy=false;
           showWinner(n,true); renderList();
-          $('go').disabled = pool().length===0 || !connected;
+          $('go').disabled = pool().length===0;
           setMsg('축하합니다! '+n+'번 행운권 당첨입니다');
           if(MODE==='host') hostStat();
         },left*1000);
@@ -226,13 +226,14 @@
       if(!replayDone){ clearTimeout(replayTimer); replayTimer=setTimeout(endReplay,400); }
       onRelay(d,live);
     };
-    es.onerror=function(){ connected=false; $('go').disabled=true; setLive('off','연결이 끊겨 다시 연결하는 중…'); };
+    es.onerror=function(){ connected=false; setLive('off','연결이 끊겨 다시 연결하는 중…'); };
   }
 
   /* ---------------- 추첨하기 (any screen) ---------------- */
   var pressLock=0;
   function press(){
-    if(busy||!connected||Date.now()<pressLock) return;
+    if(busy||Date.now()<pressLock) return;
+    if(!connected){ setMsg('아직 추첨 서버에 연결되지 않았습니다. 인터넷 연결을 확인하고 잠시 후 다시 눌러 주세요',true); return; }
     chain.then(function(){
       var p=pool(); if(!p.length){ renderIdle(); return; }
       pressLock=Date.now()+2500; $('go').disabled=true; setMsg('추첨을 시작합니다…',true);
@@ -241,7 +242,7 @@
       post({p:JSON.stringify({t:'start',n:n,by:myId})}).catch(function(){
         pressLock=0; if(!busy){ $('go').disabled=false; setMsg('전송에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요',true); }
       });
-      setTimeout(function(){ if(!busy){ $('go').disabled = pool().length===0 || !connected; if($('msg').textContent==='추첨을 시작합니다…') renderIdle(); } },2600);
+      setTimeout(function(){ if(!busy){ $('go').disabled = pool().length===0; if($('msg').textContent==='추첨을 시작합니다…') renderIdle(); } },2600);
     });
   }
   $('go').addEventListener('click',press);
@@ -321,6 +322,6 @@
     else { try{ var saved=sessionStorage.getItem('mju2026-lucky-pin'); if(saved) unlock(saved).then(function(k){ opened(k,saved); }).catch(function(){}); }catch(e){} }
   }
 
-  renderList(); showIdle(); $('go').disabled=true; setMsg('연결 중입니다…',true);
+  renderList(); showIdle(); setMsg('연결 중입니다…',true);
   connect();
 })();
