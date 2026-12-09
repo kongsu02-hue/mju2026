@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261209213946">
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  var BUILD="20261209213946";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>행운권 추첨 · 2026 총동문회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<style>
+:root{
+  --navy:#10203f; --navy-deep:#0b172f; --gold:#b39256; --gold-soft:#d6c095;
+  --paper:#eeeae2; --white:#fbfaf7;
+  --f-title:"Noto Serif KR",serif; --f-num:"Cormorant Garamond","Noto Serif KR",serif; --f-body:"IBM Plex Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--white);font-family:var(--f-body);word-break:keep-all;
+  display:flex;flex-direction:column;min-height:100vh;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+
+/* thin double brass frame, like a printed certificate */
+.frame{position:fixed;inset:14px;border:1px solid var(--gold);pointer-events:none;z-index:0}
+.frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(179,146,86,.55)}
+
+header{position:relative;z-index:1;text-align:center;padding:clamp(24px,4vh,48px) 24px 0}
+header img{width:clamp(48px,7vh,80px);height:auto;display:block;margin:0 auto 10px}
+header .org{font-family:var(--f-title);font-weight:500;color:var(--gold-soft);letter-spacing:.14em;font-size:clamp(.85rem,1.4vw,1.1rem)}
+header h1{font-family:var(--f-title);font-weight:900;margin:.35em 0 0;font-size:clamp(2rem,6vh,3.4rem);letter-spacing:.12em}
+header .rule{width:min(320px,60vw);height:0;border-top:1px solid var(--gold);margin:18px auto 0;position:relative}
+header .rule::before{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;background:var(--navy);border:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 24px;text-align:center}
+.prize{font-family:var(--f-title);font-weight:700;color:var(--gold-soft);font-size:clamp(1.2rem,2.6vw,2rem);letter-spacing:.08em;min-height:1.4em}
+.stage{margin:1vh 0;line-height:1}
+.num{font-family:var(--f-num);font-weight:600;font-variant-numeric:lining-nums tabular-nums;
+  font-size:clamp(7rem,27vh,20rem);color:var(--white);letter-spacing:.02em;display:inline-block;min-width:2ch}
+.num.idle{color:rgba(251,250,247,.22)}
+.num.rolling{color:var(--gold-soft)}
+.num.won{color:var(--gold-soft);animation:fadeIn .5s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.unit{font-family:var(--f-title);font-weight:700;font-size:clamp(1.4rem,3.4vw,2.4rem);margin-left:.15em;color:var(--white)}
+.msg{font-family:var(--f-title);font-weight:500;font-size:clamp(1.1rem,2.4vw,1.7rem);min-height:1.6em;margin:.2em 0 .6em;color:var(--white)}
+.msg.dim{color:rgba(251,250,247,.55)}
+
+.go{background:var(--gold);color:var(--navy-deep);border:0;border-radius:2px;padding:.65em 2.6em;
+  font-family:var(--f-title);font-weight:900;font-size:clamp(1.3rem,2.8vw,2rem);letter-spacing:.2em;cursor:pointer}
+.go:disabled{opacity:.45;cursor:default}
+.go:not(:disabled):active{transform:translateY(1px)}
+.hint{margin-top:.8em;font-size:.9rem;color:rgba(251,250,247,.5)}
+
+/* history */
+.history{position:relative;z-index:1;padding:0 clamp(28px,5vw,64px) clamp(26px,4vh,44px)}
+.history h2{font-family:var(--f-title);font-weight:700;font-size:1rem;color:var(--gold-soft);letter-spacing:.14em;margin:0 0 .6em;text-align:center}
+.history ol{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;max-width:1100px}
+.history li{border:1px solid rgba(179,146,86,.6);padding:.3em .8em;font-size:1rem;display:flex;align-items:baseline;gap:.45em}
+.history li b{font-family:var(--f-num);font-size:1.5rem;font-weight:600;color:var(--white);font-variant-numeric:lining-nums tabular-nums}
+.history li span{color:var(--gold-soft);font-size:.85rem}
+.history .empty{color:rgba(251,250,247,.4);text-align:center;font-size:.95rem}
+
+/* control bar */
+.tools{position:fixed;right:26px;top:24px;z-index:3;display:flex;gap:8px}
+.tools button{background:transparent;border:1px solid rgba(179,146,86,.7);color:var(--gold-soft);padding:.35em .8em;font-size:.88rem;cursor:pointer;border-radius:2px}
+.panel{position:fixed;right:26px;top:66px;z-index:3;width:min(380px,calc(100vw - 52px));background:var(--paper);color:var(--navy);
+  border:1px solid var(--gold);padding:20px 22px;display:none;max-height:calc(100vh - 100px);overflow:auto}
+.panel.open{display:block}
+.panel h3{font-family:var(--f-title);font-size:1.1rem;margin:0 0 12px;border-bottom:1px solid var(--gold);padding-bottom:8px}
+.panel label{display:block;font-size:.88rem;font-weight:500;margin:12px 0 4px}
+.panel .row{display:flex;align-items:center;gap:8px}
+.panel input[type=number],.panel input[type=text]{width:100%;border:1px solid #b9ae98;background:var(--white);padding:.45em .6em;border-radius:2px;color:var(--navy)}
+.panel .row input{width:7em}
+.panel small{display:block;color:#5b6375;font-size:.8rem;margin-top:4px;line-height:1.5}
+.panel .check{display:flex;align-items:center;gap:8px;font-weight:400}
+.panel .btns{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.panel .btns button{border:1px solid var(--navy);background:var(--white);color:var(--navy);padding:.45em .9em;border-radius:2px;cursor:pointer;font-size:.9rem}
+.panel .btns .primary{background:var(--navy);color:var(--white)}
+.panel .btns .danger{border-color:#8a2b2b;color:#8a2b2b}
+.panel .stat{margin-top:14px;font-size:.88rem;border-top:1px solid #d8d1c3;padding-top:10px;line-height:1.7}
+
+@media (max-height:820px){.hint{display:none}}
+@media (max-width:640px){.tools{top:22px;right:22px}.tools button{font-size:.8rem}header{padding-top:64px}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+
+<div class="tools">
+  <button type="button" id="soundBtn" aria-pressed="true">소리 켜짐</button>
+  <button type="button" id="fsBtn">전체 화면</button>
+  <button type="button" id="setBtn" aria-expanded="false" aria-controls="panel">설정</button>
+</div>
+
+<section class="panel" id="panel" aria-label="추첨 설정">
+  <h3>추첨 설정</h3>
+  <label>번호 범위</label>
+  <div class="row"><input type="number" id="from" min="0" value="1" inputmode="numeric"> <span>번부터</span> <input type="number" id="to" min="1" value="100" inputmode="numeric"> <span>번까지</span></div>
+  <small>배부한 행운권 번호 범위를 넣으세요.</small>
+  <label for="exclude">추첨에서 뺄 번호</label>
+  <input type="text" id="exclude" placeholder="예: 7, 15, 40-45">
+  <small>불참자·미배부 번호. 쉼표로 구분하고, 연속 번호는 40-45처럼 씁니다.</small>
+  <label for="prizeName">이번 상품 이름 (선택)</label>
+  <input type="text" id="prizeName" placeholder="예: 1등 상품, 기념품">
+  <small>적어 두면 화면 위쪽과 당첨 기록에 함께 표시됩니다.</small>
+  <label class="check"><input type="checkbox" id="noRepeat" checked> 이미 당첨된 번호는 다시 뽑지 않기</label>
+  <label for="dur">두구두구 길이</label>
+  <div class="row"><input type="number" id="dur" min="2" max="15" step="1" value="5"> <span>초</span></div>
+  <div class="btns">
+    <button type="button" class="primary" id="closePanel">적용하고 닫기</button>
+    <button type="button" id="undoBtn">마지막 당첨 취소</button>
+    <button type="button" class="danger" id="resetBtn">기록 모두 지우기</button>
+  </div>
+  <div class="stat" id="stat"></div>
+</section>
+
+<header>
+  <img src="../images/logo.png" alt="" width="240" height="240">
+  <div class="org">명지대학원 보안·안보학과 총동문회 · 2026 송년의 밤</div>
+  <h1>행운권 추첨</h1>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="prize" id="prize"></div>
+  <div class="stage"><span class="num idle" id="num">?</span><span class="unit" id="unit" hidden>번</span></div>
+  <div class="msg dim" id="msg" aria-live="polite">버튼을 누르면 추첨을 시작합니다</div>
+  <button type="button" class="go" id="go">추첨하기</button>
+  <div class="hint">스페이스바나 Enter 키로도 시작할 수 있습니다</div>
+</main>
+
+<section class="history">
+  <h2>당첨 번호</h2>
+  <ol id="list"></ol>
+  <p class="empty" id="empty">아직 당첨 번호가 없습니다</p>
+</section>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var KEY='mju2026-lucky-v1';
+  var state={from:1,to:100,exclude:'',prize:'',noRepeat:true,dur:5,winners:[]};
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s) for(var k in s) state[k]=s[k];}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+  /* ---------- settings ---------- */
+  function load(){ $('from').value=state.from; $('to').value=state.to; $('exclude').value=state.exclude;
+    $('prizeName').value=state.prize; $('noRepeat').checked=state.noRepeat; $('dur').value=state.dur; }
+  function read(){
+    var a=parseInt($('from').value,10), b=parseInt($('to').value,10);
+    if(isNaN(a)) a=1; if(isNaN(b)) b=a;
+    if(a>b){var t=a;a=b;b=t;}
+    state.from=a; state.to=b; state.exclude=$('exclude').value.trim(); state.prize=$('prizeName').value.trim();
+    state.noRepeat=$('noRepeat').checked; var d=parseFloat($('dur').value); state.dur=isNaN(d)?5:Math.min(15,Math.max(2,d));
+    save(); render();
+  }
+  function excluded(){
+    var set={}; (state.exclude||'').split(/[,\s]+/).forEach(function(p){
+      if(!p) return; var m=p.match(/^(\d+)\s*[-~]\s*(\d+)$/);
+      if(m){var x=+m[1],y=+m[2]; if(x>y){var t=x;x=y;y=t;} for(var i=x;i<=y&&i-x<100000;i++) set[i]=1;}
+      else if(/^\d+$/.test(p)) set[+p]=1;
+    }); return set;
+  }
+  function pool(){
+    var ex=excluded(), won={}, out=[];
+    if(state.noRepeat) state.winners.forEach(function(w){won[w.n]=1});
+    for(var i=state.from;i<=state.to;i++) if(!ex[i]&&!won[i]) out.push(i);
+    return out;
+  }
+  function width(){return String(state.to).length}
+  function fmt(n){return String(n)}
+  function rand(n){ if(window.crypto&&crypto.getRandomValues){var u=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;
+      do{crypto.getRandomValues(u)}while(u[0]>=lim); return u[0]%n;} return Math.floor(Math.random()*n); }
+
+  function render(){
+    $('prize').textContent=state.prize;
+    var ol=$('list'); ol.innerHTML='';
+    state.winners.forEach(function(w,i){
+      var li=document.createElement('li'); var b=document.createElement('b'); b.textContent=w.n;
+      li.appendChild(b); var sp=document.createElement('span'); if(w.p){sp.textContent=w.p; li.appendChild(sp);} ol.appendChild(li);
+    });
+    $('empty').hidden=state.winners.length>0;
+    var p=pool();
+    $('stat').innerHTML='추첨 대상 <b>'+p.length+'</b>장 · 지금까지 당첨 <b>'+state.winners.length+'</b>명';
+    if(!busy){ $('go').disabled=p.length===0;
+      if(p.length===0){ $('msg').textContent='추첨할 번호가 남아 있지 않습니다'; $('msg').className='msg dim'; } }
+    if(!busy && !shown){ $('num').textContent='?'; }
+  }
+
+  /* ---------- sound: drum roll synthesized with Web Audio (no recordings) ---------- */
+  var ctx=null, soundOn=true, noiseBuf=null;
+  function audio(){
+    if(!ctx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null; ctx=new AC();
+      noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate); var d=noiseBuf.getChannelData(0);
+      for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
+    if(ctx.state==='suspended') ctx.resume(); return ctx;
+  }
+  function snare(t,gain,out){
+    // noise "rattle" through a band-pass + short tonal body
+    var n=ctx.createBufferSource(); n.buffer=noiseBuf; n.playbackRate.value=0.9+Math.random()*0.2;
+    var bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2600+Math.random()*600; bp.Q.value=0.7;
+    var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=700;
+    var g=ctx.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(gain,t+0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.11);
+    n.connect(bp); bp.connect(hp); hp.connect(g); g.connect(out); n.start(t,Math.random()*1.5); n.stop(t+0.13);
+    var o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(220,t); o.frequency.exponentialRampToValueAtTime(150,t+0.06);
+    var og=ctx.createGain(); og.gain.setValueAtTime(gain*0.45,t); og.gain.exponentialRampToValueAtTime(0.0001,t+0.07);
+    o.connect(og); og.connect(out); o.start(t); o.stop(t+0.08);
+  }
+  function timpani(t,freq,gain,len,out){
+    var o=ctx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(freq*1.08,t); o.frequency.exponentialRampToValueAtTime(freq,t+0.08);
+    var g=ctx.createGain(); g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(gain,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+len);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t+len+0.05);
+  }
+  var master=null;
+  function drumRoll(sec){
+    if(!soundOn||!audio()) return;
+    master=ctx.createGain(); master.gain.value=0.9;
+    var comp=ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    var t0=ctx.currentTime+0.05, t=t0, end=t0+sec;
+    while(t<end){
+      var p=(t-t0)/sec;                               // 0 → 1
+      var rate=14+p*10;                               // strokes per second, speeding up
+      var gain=0.12+0.55*Math.pow(p,1.6);             // crescendo
+      snare(t,gain*(0.85+Math.random()*0.3),master);
+      if(Math.floor((t-t0)*2)!==Math.floor((t-t0+1/rate)*2)) timpani(t,62,0.18+0.4*p,0.45,master); // low rumble twice a second
+      t+=1/rate*(0.92+Math.random()*0.16);
+    }
+  }
+  function hit(){
+    if(!soundOn||!ctx||!master) return;
+    var t=ctx.currentTime+0.01;
+    // final accent: snare + bass drum + cymbal crash
+    snare(t,1,master); timpani(t,55,0.9,0.9,master);
+    var n=ctx.createBufferSource(); n.buffer=noiseBuf;
+    var hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=5000;
+    var g=ctx.createGain(); g.gain.setValueAtTime(0.55,t); g.gain.exponentialRampToValueAtTime(0.0001,t+1.9);
+    n.connect(hp); hp.connect(g); g.connect(master); n.start(t); n.stop(t+2);
+    // short brass-like major chord (C–E–G–C)
+    [261.6,329.6,392,523.3].forEach(function(f,i){
+      var o=ctx.createOscillator(); o.type='sawtooth'; o.frequency.value=f;
+      var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(900,t+0.05); lp.frequency.linearRampToValueAtTime(2200,t+0.25);
+      var og=ctx.createGain(); var s=t+0.06+i*0.0;
+      og.gain.setValueAtTime(0.0001,s); og.gain.exponentialRampToValueAtTime(0.07,s+0.05); og.gain.setValueAtTime(0.07,s+0.9); og.gain.exponentialRampToValueAtTime(0.0001,s+1.8);
+      o.connect(lp); lp.connect(og); og.connect(master); o.start(s); o.stop(s+1.9);
+    });
+  }
+
+  /* ---------- draw ---------- */
+  var busy=false, shown=false;
+  function draw(){
+    if(busy) return; read();
+    var p=pool(); if(!p.length){ render(); return; }
+    busy=true; shown=false; $('go').disabled=true; $('panel').classList.remove('open'); $('setBtn').setAttribute('aria-expanded','false');
+    var winner=p[rand(p.length)];
+    var num=$('num'); num.className='num rolling'; $('unit').hidden=true;
+    $('msg').textContent='두구두구두구…'; $('msg').className='msg';
+    var sec=state.dur; drumRoll(sec);
+    var start=performance.now(), last=0;
+    (function tick(now){
+      var e=(now-start)/1000, prog=e/sec;
+      if(prog>=1){ finish(winner); return; }
+      var interval=0.045+Math.pow(prog,3)*0.32;          // slows down toward the end
+      if(e-last>=interval){ last=e; num.textContent=fmt(p[rand(p.length)]); }
+      requestAnimationFrame(tick);
+    })(start);
+  }
+  function finish(w){
+    hit();
+    state.winners.push({n:w,p:state.prize,t:Date.now()}); save();
+    var num=$('num'); num.textContent=fmt(w); num.className='num'; void num.offsetWidth; num.className='num won';
+    $('unit').hidden=false;
+    $('msg').textContent='축하합니다! '+w+'번 행운권 당첨입니다'; $('msg').className='msg';
+    busy=false; shown=true; render();
+  }
+
+  /* ---------- controls ---------- */
+  $('go').addEventListener('click',draw);
+  document.addEventListener('keydown',function(e){
+    if($('panel').classList.contains('open')) return;
+    if(e.target&&/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)&&e.target.id!=='go') return;
+    if(e.key===' '||e.key==='Enter'){ e.preventDefault(); draw(); }
+  });
+  $('setBtn').addEventListener('click',function(){
+    var o=$('panel').classList.toggle('open'); this.setAttribute('aria-expanded',o?'true':'false'); if(!o) read();
+  });
+  $('closePanel').addEventListener('click',function(){ read(); $('panel').classList.remove('open'); $('setBtn').setAttribute('aria-expanded','false'); });
+  ['from','to','exclude','prizeName','noRepeat','dur'].forEach(function(id){ $(id).addEventListener('change',read); });
+  $('undoBtn').addEventListener('click',function(){
+    if(busy||!state.winners.length) return; state.winners.pop(); save(); shown=false;
+    $('num').className='num idle'; $('num').textContent='?'; $('unit').hidden=true; $('msg').textContent='마지막 당첨을 취소했습니다'; $('msg').className='msg dim'; render();
+  });
+  var armed=0;
+  $('resetBtn').addEventListener('click',function(){
+    if(busy) return;
+    if(Date.now()-armed>4000){ armed=Date.now(); this.textContent='한 번 더 누르면 지웁니다'; var b=this; setTimeout(function(){b.textContent='기록 모두 지우기'},4000); return; }
+    armed=0; this.textContent='기록 모두 지우기'; state.winners=[]; save(); shown=false;
+    $('num').className='num idle'; $('num').textContent='?'; $('unit').hidden=true; $('msg').textContent='버튼을 누르면 추첨을 시작합니다'; $('msg').className='msg dim'; render();
+  });
+  $('soundBtn').addEventListener('click',function(){ soundOn=!soundOn; this.textContent=soundOn?'소리 켜짐':'소리 꺼짐'; this.setAttribute('aria-pressed',soundOn); if(soundOn) audio(); });
+  $('fsBtn').addEventListener('click',function(){
+    var d=document; if(!d.fullscreenElement&&!d.webkitFullscreenElement){ var r=d.documentElement; (r.requestFullscreen||r.webkitRequestFullscreen||function(){}).call(r); }
+    else { (d.exitFullscreen||d.webkitExitFullscreen||function(){}).call(d); }
+  });
+
+  load(); render();
+  if(state.winners.length){ var w=state.winners[state.winners.length-1]; $('num').textContent=fmt(w.n); $('num').className='num'; $('unit').hidden=false; shown=true;
+    $('msg').textContent='직전 당첨: '+w.n+'번'; $('msg').className='msg dim'; }
+})();
+</script>
+</body>
+</html>
