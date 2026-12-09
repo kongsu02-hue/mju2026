@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261209233122">
+<meta name="description" content="2026 총동문회 송년의 밤 레크리에이션 · 동문 블록 쌓기">
+<script>
+(function(){
+  var BUILD="20261209233122";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>동문 블록 쌓기 · 2026 총동문회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261209233122">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="back" href="https://kongsu02-hue.github.io/mju2026/">‹ 메인</a>
+    <h1>동문 블록 쌓기</h1>
+    <button type="button" class="pause" id="pauseBtn">일시정지</button>
+  </header>
+
+  <section class="stats" aria-label="점수판">
+    <div><span>점수</span><b id="score">0</b></div>
+    <div><span>지운 줄</span><b id="lines">0</b></div>
+    <div><span>단계</span><b id="level">1</b></div>
+    <div><span>내 최고</span><b id="best">0</b></div>
+  </section>
+
+  <main class="play">
+    <div class="well" id="well">
+      <canvas id="board" aria-label="게임 판"></canvas>
+      <div class="overlay show" id="overlay">
+        <div class="card">
+          <div class="org">2026 총동문회 송년의 밤</div>
+          <h2 id="ovTitle">동문 블록 쌓기</h2>
+          <div class="rule" aria-hidden="true"></div>
+          <p id="ovText">떨어지는 블록을 맞춰 한 줄을 채우면<br>그 줄이 지워집니다.<br>블록이 맨 위까지 쌓이면 끝납니다.</p>
+          <ul class="how" id="ovHow">
+            <li><b>판을 톡</b> 블록 돌리기</li>
+            <li><b>좌우로 밀기</b> 블록 옮기기</li>
+            <li><b>아래로 쓸기</b> 바로 놓기</li>
+          </ul>
+          <button type="button" class="go" id="startBtn">시작하기</button>
+        </div>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="next"><span>다음 블록</span><canvas id="next"></canvas></div>
+      <p class="keys">키보드<br>← → 옮기기<br>↑ 돌리기<br>↓ 내리기<br>스페이스 놓기<br>P 일시정지</p>
+    </aside>
+  </main>
+
+  <nav class="pad" aria-label="조작 버튼">
+    <button type="button" data-act="left" aria-label="왼쪽으로"><i class="ar l"></i><span>왼쪽</span></button>
+    <button type="button" data-act="rotate" aria-label="돌리기"><i class="rot"></i><span>돌리기</span></button>
+    <button type="button" data-act="right" aria-label="오른쪽으로"><i class="ar r"></i><span>오른쪽</span></button>
+    <button type="button" data-act="down" aria-label="한 칸 내리기"><i class="ar d"></i><span>내리기</span></button>
+    <button type="button" data-act="drop" class="wide" aria-label="바로 놓기"><span>바로 놓기</span></button>
+  </nav>
+</div>
+<script src="game.js?v=20261209233122"></script>
+</body>
+</html>
