@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261209213946">
+<meta name="build" content="20261209231804">
 <script>
 /* Always show the latest page at the clean address: compare with version.json (fetched past caches);
    if this copy is stale, reload once via ?v=… and then tidy the address bar back to /mju2026/. */
 (function(){
-  var BUILD="20261209213946";
+  var BUILD="20261209231804";
   try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
   try{
     fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -315,7 +315,7 @@ footer span{font-size:.85rem;color:#c6ccd9}
 <nav class="topbar" aria-label="페이지 메뉴">
   <div class="in">
     <a class="brand" href="#top"><img src="images/logo.png" alt="" width="240" height="240"><span><b>명지대학원</b>보안·안보학과 총동문회</span></a>
-    <div class="menu"><a href="#info">행사 안내</a><a href="#route">오시는 길</a><a href="#program">프로그램</a><a href="#film">홍보 영상</a><a href="#gallery">갤러리</a><a href="#about">동문회 소개</a><a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드</a><a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a><a href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 계획</a></div>
+    <div class="menu"><a href="#info">행사 안내</a><a href="#route">오시는 길</a><a href="#program">프로그램</a><a href="#film">홍보 영상</a><a href="#gallery">갤러리</a><a href="#about">동문회 소개</a><a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드</a><a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a><a href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 계획</a><a href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨</a></div>
     <a class="btn solid" href="#fee">참석비 납부</a>
   </div>
 </nav>
@@ -336,6 +336,7 @@ footer span{font-size:.85rem;color:#c6ccd9}
           <a class="btn" href="#gallery">갤러리</a>
           <a class="btn" href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a>
           <a class="btn" style="grid-column:1/-1" href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획(안)</a>
+          <a class="btn solid" style="grid-column:1/-1" href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨 보기</a>
         </div>
       </div>
     </div>

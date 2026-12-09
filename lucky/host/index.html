@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261209231804">
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  var BUILD="20261209231804";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>진행자 · 행운권 추첨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261209231804">
+</head>
+<body data-mode="host">
+<div class="lock" id="lock">
+  <form id="lockForm" autocomplete="off">
+    <h2>진행자 화면</h2>
+    <p>추첨 진행용 비밀번호를 입력하세요</p>
+    <input type="password" id="pin" inputmode="numeric" aria-label="비밀번호" autofocus>
+    <button type="submit">들어가기</button>
+    <div class="err" id="lockErr" aria-live="polite"></div>
+  </form>
+</div>
+<div class="frame" aria-hidden="true"></div>
+<div class="live" id="live"><i></i><span id="liveText"></span></div>
+<div class="tools">
+  <button type="button" id="soundBtn" aria-pressed="true">소리 켜짐</button>
+  <button type="button" id="fsBtn">전체 화면</button>
+  <button type="button" id="setBtn" aria-expanded="false" aria-controls="panel">설정</button>
+</div>
+
+<section class="panel" id="panel" aria-label="추첨 설정">
+  <h3>추첨 설정</h3>
+  <label>번호 범위</label>
+  <div class="row"><input type="number" id="from" min="0" value="1" inputmode="numeric"> <span>번부터</span> <input type="number" id="to" min="1" value="40" inputmode="numeric"> <span>번까지</span></div>
+  <small>배부한 행운권 번호 범위를 넣으세요.</small>
+  <label for="exclude">추첨에서 뺄 번호</label>
+  <input type="text" id="exclude" placeholder="예: 7, 15, 30-35">
+  <small>불참자·미배부 번호. 쉼표로 구분하고, 연속 번호는 30-35처럼 씁니다.</small>
+  <label for="prizeName">이번 상품 이름 (선택)</label>
+  <input type="text" id="prizeName" placeholder="예: 1등 상품, 기념품">
+  <small>적어 두면 화면 위쪽과 당첨 기록에 함께 표시됩니다.</small>
+  <label class="check"><input type="checkbox" id="noRepeat" checked> 이미 당첨된 번호는 다시 뽑지 않기</label>
+  <label for="dur">두구두구 길이</label>
+  <div class="row"><input type="number" id="dur" min="2" max="15" step="1" value="5"> <span>초</span></div>
+  <div class="btns">
+    <button type="button" class="primary" id="closePanel">적용하고 닫기</button>
+    <button type="button" id="undoBtn">마지막 당첨 취소</button>
+    <button type="button" class="danger" id="resetBtn">기록 모두 지우기</button>
+  </div>
+  <div class="stat" id="stat"></div>
+</section>
+
+<header>
+  <img src="../../images/logo.png" alt="" width="240" height="240">
+  <div class="org">명지대학원 보안·안보학과 총동문회 · 2026 송년의 밤</div>
+  <h1>행운권 추첨</h1>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="prize" id="prize"></div>
+  <div class="stage"><span class="num idle" id="num">?</span><span class="unit" id="unit" hidden>번</span></div>
+  <div class="msg dim" id="msg" aria-live="polite">버튼을 누르면 추첨을 시작합니다</div>
+  <button type="button" class="go" id="go">추첨하기</button>
+  <div class="hint">스페이스바나 Enter 키로도 시작할 수 있습니다</div>
+</main>
+
+<div class="qr"><img src="../qr.svg" alt="휴대폰 관람 화면 QR 코드" width="37" height="37">휴대폰으로 함께 보기</div>
+
+<section class="history">
+  <h2>당첨 번호</h2>
+  <ol id="list"></ol>
+  <p class="empty" id="empty">아직 당첨 번호가 없습니다</p>
+</section>
+<script src="../app.js?v=20261209231804"></script>
+</body>
+</html>
