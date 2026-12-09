@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261209231804">
-<meta name="description" content="2026 총동문회 송년의 밤 행운권 추첨을 휴대폰으로 실시간으로 함께 봅니다">
+<meta name="build" content="20261209232216">
+<meta name="description" content="2026 총동문회 송년의 밤 행운권 추첨. 누구나 추첨하기를 누르면 모든 화면에서 함께 추첨됩니다">
 <script>
 (function(){
-  var BUILD="20261209231804";
+  var BUILD="20261209232216";
   try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
   try{
     fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261209231804">
+<link rel="stylesheet" href="style.css?v=20261209232216">
 </head>
 <body data-mode="viewer">
 <div class="frame" aria-hidden="true"></div>
@@ -44,7 +44,8 @@
   <div class="prize" id="prize"></div>
   <div class="stage"><span class="num idle" id="num">?</span><span class="unit" id="unit" hidden>번</span></div>
   <div class="msg dim" id="msg" aria-live="polite"></div>
-  <a class="hint" href="../" style="color:rgba(214,192,149,.8)">행사 안내 홈으로</a>
+  <button type="button" class="go" id="go" disabled>추첨하기</button>
+  <a class="hint" href="../" style="color:rgba(214,192,149,.8);display:inline-block;margin-top:1em">행사 안내 홈으로</a>
 </main>
 
 <section class="history">
@@ -52,6 +53,6 @@
   <ol id="list"></ol>
   <p class="empty" id="empty">아직 당첨 번호가 없습니다</p>
 </section>
-<script src="app.js?v=20261209231804"></script>
+<script src="app.js?v=20261209232216"></script>
 </body>
 </html>
