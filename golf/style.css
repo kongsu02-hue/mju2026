@@ -159,3 +159,18 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;background:var(--navy
   .shotdata{right:calc(min(360px,46vw) + 10px)}
   .banner{left:calc((100vw - min(360px,46vw)) / 2)}
 }
+
+.wideb{display:block;width:100%;margin-top:12px;padding:.6em}
+.me{display:flex;align-items:center;gap:10px;margin:10px 0 4px;border:1px solid rgba(179,146,86,.6);padding:6px 10px}
+.me span{font-size:.82rem;color:var(--gold-soft);white-space:nowrap}
+.me input{flex:1;min-width:0;background:transparent;border:0;color:var(--white);font-family:var(--f-title);font-weight:700;font-size:1.1rem;outline:none;-webkit-user-select:text;user-select:text}
+.me input::placeholder{color:rgba(251,250,247,.4);font-weight:400;font-size:.9rem}
+.pl .nm{display:block;font-family:var(--f-title);font-weight:700;font-size:1.05rem;padding-right:22px}
+.shots{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.shots li{border:1px solid rgba(179,146,86,.45);padding:3px 9px;font-size:.82rem;color:rgba(251,250,247,.8)}
+.shots li.best{border-color:var(--gold);color:var(--white);background:rgba(179,146,86,.18)}
+.rank li.me{background:rgba(179,146,86,.18)}
+.tabs{margin:10px auto 4px;width:max-content}
+#resList,#boardList{max-height:46vh;overflow:auto}
+.info .who,.info .wind span{white-space:nowrap}
+.info .wind span{font-size:.8rem}

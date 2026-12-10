@@ -35,8 +35,9 @@ const DEFAULT_PLAYERS = [
 ];
 const MARK_COLORS = ['#b39256', '#c0392b', '#2e6fb5', '#e3e1da', '#7a4fa3', '#1f8a70'];
 
-let names = DEFAULT_PLAYERS.map(p => p.name);
-try { const s = JSON.parse(localStorage.getItem('golf-names') || 'null'); if (Array.isArray(s) && s.length === 6) names = s.map((n, i) => (n || '').trim() || DEFAULT_PLAYERS[i].name); } catch (e) {}
+const names = DEFAULT_PLAYERS.map(p => p.name);
+let meName = '';
+try { meName = localStorage.getItem('golf-me') || ''; } catch (e) {}
 const PLAYERS = DEFAULT_PLAYERS.map((p, i) => ({ ...p, id: i, get name() { return names[i]; } }));
 
 /* ------------------------------------------------------------------ 물리 */
@@ -801,7 +802,7 @@ function sndCup() {
 
 /* ------------------------------------------------------------------ 게임 상태 */
 const S = {
-  mode: 'long', picks: new Set([0, 1, 2, 3, 4, 5]), shots: 2,
+  mode: 'long', pick: 0, shots: 3,
   order: [], turn: 0, results: {}, wind: new THREE.Vector3(),
   club: 0, swing: 0, speed: 95, aim: 0,
   phase: 'menu', // menu | address | timing | swing | flight | rest
@@ -865,19 +866,17 @@ const _surf = surfaceAt;
 function show(id) { for (const s of document.querySelectorAll('.screen')) s.classList.toggle('show', s.id === id); }
 function buildPlayers() {
   const box = $('players'); box.innerHTML = '';
+  try { S.pick = clamp(parseInt(localStorage.getItem('golf-pick') || '0', 10) || 0, 0, 5); } catch (e) {}
+  $('meName').value = meName;
   PLAYERS.forEach((p, i) => {
-    const d = document.createElement('div'); d.className = 'pl' + (S.picks.has(i) ? ' on' : '');
-    d.innerHTML = `<i class="chk"></i><input maxlength="6" value="${p.name}" aria-label="선수 이름">
+    const d = document.createElement('div'); d.className = 'pl' + (S.pick === i ? ' on' : '');
+    d.innerHTML = `<i class="chk"></i><span class="nm">${p.name}</span>
       <div class="tag">${p.g === 'm' ? '남' : '여'} · ${p.type}</div>
       <div class="st"><span>파워</span><i><em style="width:${Math.round((p.hs - 28) / 22 * 100)}%"></em></i><span>정확</span><i><em style="width:${Math.round(p.acc / 0.28 * 100)}%"></em></i></div>
       <span class="sw" style="background:${p.look.shirt}"></span>`;
-    const inp = d.querySelector('input');
-    inp.addEventListener('click', e => e.stopPropagation());
-    inp.addEventListener('change', () => { names[i] = inp.value.trim() || DEFAULT_PLAYERS[i].name; inp.value = names[i]; try { localStorage.setItem('golf-names', JSON.stringify(names)); } catch (e) {} });
-    d.addEventListener('click', () => { if (S.picks.has(i)) S.picks.delete(i); else S.picks.add(i); d.classList.toggle('on', S.picks.has(i)); $('selStart').disabled = S.picks.size === 0; });
+    d.addEventListener('click', () => { S.pick = i; try { localStorage.setItem('golf-pick', i); } catch (e) {} box.querySelectorAll('.pl').forEach((x, k) => x.classList.toggle('on', k === i)); });
     box.appendChild(d);
   });
-  $('selStart').disabled = S.picks.size === 0;
 }
 document.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => {
   audio();
@@ -891,8 +890,14 @@ $('selBack').addEventListener('click', () => { show('scrMenu'); });
 $('selStart').addEventListener('click', startRound);
 $('resMenu').addEventListener('click', () => { clearRound(); $('modeName').textContent = '동문 골프 대결'; show('scrMenu'); idleView(); });
 $('resAgain').addEventListener('click', () => { show('scrSelect'); buildPlayers(); });
-$('boardBtn').addEventListener('click', () => { renderRank($('boardList')); show('scrBoard'); });
-$('boardClose').addEventListener('click', () => show(null));
+$('meName').addEventListener('change', () => { meName = $('meName').value.trim(); try { localStorage.setItem('golf-me', meName); } catch (e) {} });
+let boardMode = 'long', boardFrom = null;
+function openBoard(m, from) { boardMode = m; boardFrom = from; $('boardTabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); renderBoard($('boardList'), m); show('scrBoard'); }
+$('boardBtn').addEventListener('click', () => openBoard(S.mode, null));
+$('toRank').addEventListener('click', () => openBoard(boardMode, 'scrMenu'));
+$('boardTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) openBoard(b.dataset.m, boardFrom); });
+$('boardClose').addEventListener('click', () => show(boardFrom));
+$('boardClear').addEventListener('click', () => { if (confirm(`이 기기의 ${MODE[boardMode].name} 순위 기록을 모두 지울까요?`)) { try { localStorage.removeItem('golf-rank-' + boardMode); } catch (e) {} renderBoard($('boardList'), boardMode); } });
 
 function clearRound() {
   while (markers.children.length) markers.remove(markers.children[0]);
@@ -903,9 +908,9 @@ function clearRound() {
 }
 function startRound() {
   clearRound();
-  const ids = [...S.picks].sort((a, b) => a - b);
-  S.order = []; for (let k = 0; k < S.shots; k++) for (const id of ids) S.order.push(id);
-  S.turn = 0; S.results = {}; ids.forEach(id => S.results[id] = []);
+  meName = $('meName').value.trim(); try { localStorage.setItem('golf-me', meName); } catch (e) {}
+  S.order = []; for (let k = 0; k < S.shots; k++) S.order.push(S.pick);
+  S.turn = 0; S.results = {}; S.results[S.pick] = [];
   if (S.mode === 'putt') newPutt();
   newWind(); windUI();
   show(null);
@@ -920,9 +925,9 @@ function beginTurn() {
   const p = curPlayer();
   golfers.forEach(g => g.root.visible = false);
   GF = golfers[p.id]; GF.root.visible = true;
-  const n = Math.floor(S.turn / S.picks.size) + 1;
-  $('pName').textContent = p.name;
-  $('pMeta').textContent = `${p.type} · ${n}/${S.shots}번째 샷`;
+  const n = S.turn + 1;
+  $('pName').textContent = meName || p.name;
+  $('pMeta').textContent = `${meName ? p.name : p.type} · ${n}/${S.shots}샷`;
   $('banner').hidden = true; $('shotData').hidden = true; pinLine.visible = false;
   tracerGeo.setDrawRange(0, 0);
   $('setup').hidden = false; $('timing').hidden = true; $('after').hidden = true;
@@ -1130,14 +1135,14 @@ function finishShot() {
   }
   S.results[p.id].push(rec);
   // 배너
-  $('bnName').textContent = p.name;
+  $('bnName').textContent = `${meName || p.name} · ${S.turn + 1}번째 샷`;
   $('bnNum').innerHTML = rec.v == null ? '기록 없음' : (sim.holed ? (S.mode === 'putt' ? '홀인' : '홀인원') : `${S.mode === 'long' ? fmtDist(rec.v) : rec.v.toFixed(2)}<small>m</small>`);
   $('bnNote').textContent = `${rec.note} · ${shot.contact}`;
   $('banner').hidden = false;
   // 표식
   if (rec.v != null && !sim.holed) {
-    const col = MARK_COLORS[p.id];
-    const mk = addMarker(R, p.name, S.mode === 'long' ? `${fmtDist(rec.v)}m` : `${rec.v.toFixed(2)}m`, col);
+    const col = MARK_COLORS[S.turn % MARK_COLORS.length];
+    const mk = addMarker(R, `${S.turn + 1}번째`, S.mode === 'long' ? `${fmtDist(rec.v)}m` : `${rec.v.toFixed(2)}m`, col);
     mk.position.set(R.x, 0, R.z); mk.userData.ball.position.set(0, BR, 0);
     mk.position.x += 0.0;
   }
@@ -1147,7 +1152,7 @@ function finishShot() {
   }
   if (sim.holed) sndCup();
   $('after').hidden = false;
-  $('nextBtn').textContent = S.turn + 1 >= S.order.length ? '결과 보기' : '다음 선수';
+  $('nextBtn').textContent = S.turn + 1 >= S.order.length ? '결과 보기' : '다음 샷';
   S.phase = 'rest';
 }
 $('nextBtn').addEventListener('click', () => {
@@ -1170,35 +1175,52 @@ function bestOf(id) {
   }
   return best;
 }
-function ranking() {
-  const ids = Object.keys(S.results).map(Number);
-  const rows = ids.map(id => ({ id, best: bestOf(id), tries: (S.results[id] || []).length }));
-  rows.sort((a, b) => {
-    if (!a.best && !b.best) return 0; if (!a.best) return 1; if (!b.best) return -1;
-    if (S.mode === 'long') return b.best.v - a.best.v;
-    if (a.best.onGreen !== b.best.onGreen) return a.best.onGreen ? -1 : 1;
-    return a.best.v - b.best.v;
-  });
-  return rows;
+function better(m, a, b) { // a가 b보다 좋은가
+  if (!b) return true; if (!a) return false;
+  if (m === 'long') return a.v > b.v;
+  if (!!a.onGreen !== !!b.onGreen) return !!a.onGreen;
+  return a.v < b.v;
 }
-function renderRank(ol) {
+function fmtRec(m, r) {
+  if (!r || r.v == null) return '기록 없음';
+  if (r.v === 0 && m !== 'long') return m === 'putt' ? '홀인' : '홀인원';
+  return m === 'long' ? `${fmtDist(r.v)}m` : `${r.v.toFixed(2)}m`;
+}
+function getBoard(m) { try { const r = JSON.parse(localStorage.getItem('golf-rank-' + m) || '[]'); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
+function renderBoard(ol, m, hiAt) {
   ol.innerHTML = '';
-  ranking().forEach((r, i) => {
-    const p = PLAYERS[r.id];
-    const li = document.createElement('li');
-    let v = '<span class="v x">기록 없음</span>';
-    if (r.best) v = S.mode === 'long' ? `<span class="v">${fmtDist(r.best.v)}m</span>` : (r.best.v === 0 ? `<span class="v">${S.mode === 'putt' ? '홀인' : '홀인원'}</span>` : `<span class="v">${r.best.v.toFixed(2)}m</span>`);
-    const sub = r.best ? (S.mode === 'near' && !r.best.onGreen ? '그린 밖' : r.best.note) : `${r.tries}회 시도`;
-    li.innerHTML = `<span class="n">${i + 1}</span><span class="nm">${p.name}<small>${p.type} · ${sub}</small></span>${v}`;
+  const rows = getBoard(m);
+  if (!rows.length) { ol.innerHTML = '<li><span class="n"></span><span class="nm"><small>아직 기록이 없습니다</small></span><span></span></li>'; return; }
+  rows.slice(0, 20).forEach((r, i) => {
+    const li = document.createElement('li'); if (hiAt && r.at === hiAt) li.className = 'me';
+    const d = new Date(r.at), when = `${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    const sub = `${r.golfer} · ${m === 'near' && !r.onGreen ? '그린 밖 · ' : ''}${when}`;
+    li.innerHTML = `<span class="n">${i + 1}</span><span class="nm"></span><span class="v">${fmtRec(m, r)}</span>`;
+    li.querySelector('.nm').textContent = r.name; const sm = document.createElement('small'); sm.textContent = sub; li.querySelector('.nm').appendChild(sm);
     ol.appendChild(li);
   });
 }
+function renderRank(ol) { renderBoard(ol, S.mode); }
 function showResults() {
   $('panel').hidden = true; $('banner').hidden = true; $('shotData').hidden = true;
-  const rows = ranking();
+  const p = PLAYERS[S.pick], arr = S.results[S.pick] || [], best = bestOf(S.pick);
   $('resMode').textContent = MODE[S.mode].name + ' 결과';
-  $('resTitle').textContent = rows[0] && rows[0].best ? `우승 ${PLAYERS[rows[0].id].name}` : '기록자 없음';
-  renderRank($('resList'));
+  $('resTitle').textContent = best ? `최고 기록 ${fmtRec(S.mode, best)}` : '기록 없음';
+  $('resSub').textContent = `${meName || '이름 없음'} · ${p.name}(${p.type})`;
+  const sh = $('resShots'); sh.innerHTML = '';
+  arr.forEach((r, i) => { const li = document.createElement('li'); if (best && r === best) li.className = 'best'; li.textContent = `${i + 1}번째 ${fmtRec(S.mode, r)}`; sh.appendChild(li); });
+  let at = null;
+  if (best) {
+    at = Date.now();
+    const rows = getBoard(S.mode);
+    rows.push({ name: meName || '이름 없음', golfer: p.name, v: best.v, onGreen: !!best.onGreen, at });
+    rows.sort((a, b) => better(S.mode, a, b) ? -1 : better(S.mode, b, a) ? 1 : a.at - b.at);
+    try { localStorage.setItem('golf-rank-' + S.mode, JSON.stringify(rows.slice(0, 50))); } catch (e) {}
+    const pos = rows.findIndex(r => r.at === at) + 1;
+    $('resSub').textContent += ` · 이 기기 ${pos}위`;
+  }
+  renderBoard($('resList'), S.mode, at);
+  boardMode = S.mode;
   show('scrResult');
   S.phase = 'result';
 }
