@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261210233645">
+<meta name="build" content="20261210234449">
 <meta name="description" content="2026 총동문회 송년의 밤 레크리에이션 · 동문 골프 대결 (롱기스트 · 니어리스트)">
 <script>
 (function(){
-  var BUILD="20261210233645";
+  var BUILD="20261210234449";
   try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
   try{
     fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261210233645">
+<link rel="stylesheet" href="style.css?v=20261210234449">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
@@ -66,6 +66,9 @@
       </button>
       <button type="button" class="mode" data-mode="near">
         <b>니어리스트</b><span>135m 파3, 핀에 가장 가까이<br>그린 위에 멈춘 공을 먼저 인정</span>
+      </button>
+      <button type="button" class="mode" data-mode="putt">
+        <b>최장 퍼트</b><span>12~20m 먼 거리, 경사 있는 그린<br>홀에 넣거나 가장 가까이 붙이면 우승</span>
       </button>
     </div>
     <p class="hint">휴대폰은 세로로 들고 하세요</p>
@@ -124,12 +127,12 @@
       <span class="lab">클럽</span>
       <div class="chips clubs" id="clubs"></div>
     </div>
-    <div class="grp">
+    <div class="grp" id="grpSwing">
       <span class="lab">스윙</span>
       <div class="chips" id="swings"></div>
     </div>
     <div class="grp speed">
-      <span class="lab">스피드</span>
+      <span class="lab" id="speedLab">스피드</span>
       <input type="range" id="speed" min="70" max="110" step="5" value="95" aria-label="스윙 스피드">
       <b id="speedVal">95%</b>
     </div>
@@ -142,12 +145,17 @@
   </div>
 
   <div class="timing" id="timing" hidden>
-    <p>표시가 가운데 금색 칸에 올 때 누르세요</p>
+    <p id="tmMsg">표시가 가운데 금색 칸에 올 때 누르세요</p>
     <div class="bar" id="bar">
       <div class="zone" id="zone"></div>
       <div class="center"></div>
       <div class="mark" id="mark"></div>
       <span class="l">훅</span><span class="r">슬라이스</span>
+    </div>
+    <div class="vwrap" id="vwrap" hidden>
+      <span class="vt">위 · 얇게(토핑)</span>
+      <div class="vbar"><div class="zone" id="vzone"></div><div class="center"></div><div class="mark" id="vmark"></div></div>
+      <span class="vb">아래 · 두껍게(뒤땅)</span>
     </div>
     <button type="button" class="go hit" id="hitBtn">지금 치기</button>
   </div>
@@ -159,6 +167,6 @@
 
 <div class="loading" id="loading"><span>코스를 준비하고 있습니다</span></div>
 
-<script type="module" src="main.js?v=20261210233645"></script>
+<script type="module" src="main.js?v=20261210234449"></script>
 </body>
 </html>
