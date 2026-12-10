@@ -88,3 +88,7 @@ main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align
 @media (max-width:640px){.qr{display:none}.live{left:22px;top:28px;font-size:.78rem}}
 @media (max-height:700px){.qr{display:none}}
 .lock[hidden]{display:none}
+.reset-row{text-align:center;margin-top:16px}
+.reset-open{background:transparent;border:1px solid rgba(179,146,86,.7);color:var(--gold-soft);padding:.4em 1.1em;font-size:.9rem;border-radius:2px;cursor:pointer}
+.lock#resetBox{background:rgba(11,23,47,.92)}
+.lock button.ghost{background:var(--white);color:var(--navy);border:1px solid var(--navy);margin-top:8px}

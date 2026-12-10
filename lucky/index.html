@@ -52,7 +52,19 @@
   <h2>당첨 번호</h2>
   <ol id="list"></ol>
   <p class="empty" id="empty">아직 당첨 번호가 없습니다</p>
+  <div class="reset-row"><button type="button" class="reset-open" id="resetOpen">당첨자 초기화</button></div>
 </section>
-<script src="app.js?v=20261209233122"></script>
+
+<div class="lock" id="resetBox" hidden>
+  <form id="resetForm" autocomplete="off">
+    <h2>당첨자 초기화</h2>
+    <p>지금까지의 당첨 번호를 모두 지웁니다.<br>모든 화면에서 함께 지워지고 되돌릴 수 없습니다.<br>비밀번호를 입력하세요</p>
+    <input type="password" id="resetPin" inputmode="numeric" aria-label="비밀번호">
+    <button type="submit">초기화</button>
+    <button type="button" class="ghost" id="resetCancel">취소</button>
+    <div class="err" id="resetErr" aria-live="polite"></div>
+  </form>
+</div>
+<script src="app.js?v=20261209232558"></script>
 </body>
 </html>

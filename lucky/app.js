@@ -322,6 +322,36 @@
     else { try{ var saved=sessionStorage.getItem('mju2026-lucky-pin'); if(saved) unlock(saved).then(function(k){ opened(k,saved); }).catch(function(){}); }catch(e){} }
   }
 
+  /* ---------------- 당첨자 초기화 (추첨 화면, 비밀번호 확인 후 모든 화면에 반영) ---------------- */
+  function unlockKey(pin){
+    return subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']).then(function(b){
+      return subtle.deriveKey({name:'PBKDF2',salt:b64d(ENC.salt),iterations:300000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(k){ return subtle.decrypt({name:'AES-GCM',iv:b64d(ENC.iv)},k,b64d(ENC.ct)); })
+      .then(function(plain){ return subtle.importKey('jwk',JSON.parse(new TextDecoder().decode(plain)),{name:'ECDSA',namedCurve:'P-256'},false,['sign']); });
+  }
+  if($('resetOpen')){
+    var box=$('resetBox');
+    function closeBox(){ box.hidden=true; $('resetPin').value=''; $('resetErr').textContent=''; }
+    $('resetOpen').addEventListener('click',function(){
+      if(busy){ return; }
+      box.hidden=false; $('resetErr').textContent=''; setTimeout(function(){ $('resetPin').focus(); },50);
+    });
+    $('resetCancel').addEventListener('click',closeBox);
+    box.addEventListener('click',function(e){ if(e.target===box) closeBox(); });
+    $('resetForm').addEventListener('submit',function(e){
+      e.preventDefault(); var pin=$('resetPin').value.trim(); if(!pin) return;
+      if(busy){ $('resetErr').textContent='추첨이 끝난 뒤에 다시 눌러 주세요'; return; }
+      $('resetErr').textContent='확인 중…';
+      unlockKey(pin).then(function(key){
+        var p=JSON.stringify({t:'cfg',cfg:cfg,winners:[]});
+        return subtle.sign({name:'ECDSA',hash:'SHA-256'},key,new TextEncoder().encode(p)).then(function(sig){
+          return post({p:p,s:b64e(sig)}).then(function(){ closeBox(); setMsg('당첨자 기록을 초기화했습니다',true); },
+            function(){ $('resetErr').textContent='전송에 실패했습니다. 인터넷 연결을 확인해 주세요'; });
+        });
+      },function(){ $('resetErr').textContent='비밀번호가 맞지 않습니다'; $('resetPin').select(); });
+    });
+  }
+
   renderList(); showIdle(); setMsg('연결 중입니다…',true);
   connect();
 })();
