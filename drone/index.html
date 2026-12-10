@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261211082831">
+<meta name="description" content="2026 총동문회 송년의 밤 레크리에이션 · 드론 풍선 맞히기 (60초 점수 대결)">
+<script>
+(function(){
+  var BUILD="20261211082831";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>드론 풍선 맞히기 · 2026 총동문회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261211082831">
+<script type="importmap">{"imports":{"three":"../golf/lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="드론 비행 화면"></canvas>
+
+<header class="top">
+  <a class="back" href="https://kongsu02-hue.github.io/mju2026/recreation/">‹ 게임 목록</a>
+  <div class="ttl">드론 풍선 맞히기</div>
+  <button type="button" class="ghost" id="quitBtn" hidden>그만</button>
+</header>
+
+<div class="hud" id="hud" hidden>
+  <div><span>남은 시간</span><b id="hTime">60</b></div>
+  <div><span>점수</span><b id="hScore">0</b></div>
+  <div><span>연속</span><b id="hCombo">-</b></div>
+  <div><span>고도</span><b id="hAlt">0m</b></div>
+</div>
+<div class="cross" id="cross" hidden></div>
+<div class="pops" id="pops"></div>
+<div class="count" id="count" hidden></div>
+
+<!-- 첫 화면 -->
+<section class="screen show" id="scrMenu">
+  <div class="card wide">
+    <div class="org">2026 총동문회 송년의 밤 · 레크리에이션</div>
+    <h1>드론 풍선 맞히기</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="sub">60초 동안 드론을 몰며 물감탄으로 풍선과 과녁을 맞히세요.<br>2초 안에 이어 맞히면 연속 점수가 붙습니다.</p>
+    <table class="pts">
+      <tr><td><i class="dot r"></i>풍선</td><td>10점</td></tr>
+      <tr><td><i class="dot g"></i>금색 풍선 (움직임)</td><td>30점</td></tr>
+      <tr><td><i class="dot t"></i>과녁판 · 가운데</td><td>20 · 50점</td></tr>
+    </table>
+    <div class="row2 one"><button type="button" class="go" id="toSelect">기종 고르기</button></div>
+    <button type="button" class="link" id="toRank">기기 순위 보기</button>
+  </div>
+</section>
+
+<!-- 기종 선택 -->
+<section class="screen" id="scrSelect">
+  <div class="card wide">
+    <div class="org">국가별 최신 기종</div>
+    <h2>드론 선택</h2>
+    <p class="sub">실제 기종을 본뜬 게임용 드론입니다. 능력치는 게임용입니다.</p>
+    <div class="drones" id="drones"></div>
+    <div class="opt"><span>조종사</span><input id="pilot" maxlength="10" placeholder="이름 입력" autocomplete="off"></div>
+    <div class="row2">
+      <button type="button" class="ghost" id="selBack">처음으로</button>
+      <button type="button" class="go" id="selStart">비행 시작</button>
+    </div>
+  </div>
+</section>
+
+<!-- 결과 -->
+<section class="screen" id="scrResult">
+  <div class="card wide">
+    <div class="org" id="resWho">결과</div>
+    <div class="bignum" id="resScore">0</div>
+    <div class="resline" id="resLine"></div>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="org">이 기기 순위</div>
+    <ol class="rank" id="resList"></ol>
+    <div class="row2">
+      <button type="button" class="ghost" id="resMenu">기종 바꾸기</button>
+      <button type="button" class="go" id="resAgain">다시 하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- 순위 -->
+<section class="screen" id="scrRank">
+  <div class="card wide">
+    <div class="org">이 기기 순위</div>
+    <ol class="rank" id="rankList"></ol>
+    <div class="row2">
+      <button type="button" class="ghost" id="rankClear">기록 지우기</button>
+      <button type="button" class="go" id="rankClose">닫기</button>
+    </div>
+  </div>
+</section>
+
+<!-- 조종 -->
+<div class="ctl" id="ctl" hidden>
+  <div class="stickzone" id="stickZone">
+    <div class="stick" id="stick"><i id="knob"></i></div>
+    <span class="cap">끌어서 이동 · 좌우 회전</span>
+  </div>
+  <div class="rbtns">
+    <div class="alt">
+      <button type="button" id="upBtn" aria-label="상승">상승</button>
+      <button type="button" id="dnBtn" aria-label="하강">하강</button>
+    </div>
+    <button type="button" class="fire" id="fireBtn">발사</button>
+  </div>
+</div>
+
+<div class="loading" id="loading"><span>비행장을 준비하고 있습니다</span></div>
+
+<script type="module" src="main.js?v=20261211082831"></script>
+</body>
+</html>
