@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261210223503">
+<meta name="description" content="2026 총동문회 송년의 밤 레크리에이션 · 동문 골프 대결 (롱기스트 · 니어리스트)">
+<script>
+(function(){
+  var BUILD="20261210223503";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>동문 골프 대결 · 2026 총동문회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261210223503">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="골프 코스 화면"></canvas>
+
+<header class="top">
+  <a class="back" href="https://kongsu02-hue.github.io/mju2026/">‹ 메인</a>
+  <div class="ttl"><span id="modeName">동문 골프 대결</span></div>
+  <button type="button" class="ghost" id="boardBtn" hidden>순위</button>
+</header>
+
+<div class="info" id="info" hidden>
+  <div class="who"><b id="pName">-</b><span id="pMeta">-</span></div>
+  <div class="wind" title="바람"><i id="windArrow"></i><span id="windText">-</span></div>
+</div>
+
+<div class="shotdata" id="shotData" hidden>
+  <div><span>볼 스피드</span><b id="dSpeed">-</b></div>
+  <div><span>발사각</span><b id="dLaunch">-</b></div>
+  <div><span>스핀</span><b id="dSpin">-</b></div>
+  <div><span id="dLabel">비거리</span><b id="dDist">-</b></div>
+</div>
+
+<div class="banner" id="banner" hidden>
+  <div class="bn-name" id="bnName"></div>
+  <div class="bn-num" id="bnNum"></div>
+  <div class="bn-note" id="bnNote"></div>
+</div>
+
+<!-- 첫 화면 -->
+<section class="screen show" id="scrMenu">
+  <div class="card">
+    <div class="org">2026 총동문회 송년의 밤 · 레크리에이션</div>
+    <h1>동문 골프 대결</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="modes">
+      <button type="button" class="mode" data-mode="long">
+        <b>롱기스트</b><span>가장 멀리 보낸 선수가 우승<br>OB 말뚝 안쪽에 멈춘 공만 기록</span>
+      </button>
+      <button type="button" class="mode" data-mode="near">
+        <b>니어리스트</b><span>135m 파3, 핀에 가장 가까이<br>그린 위에 멈춘 공을 먼저 인정</span>
+      </button>
+    </div>
+    <p class="hint">휴대폰은 세로로 들고 하세요</p>
+  </div>
+</section>
+
+<!-- 선수 선택 -->
+<section class="screen" id="scrSelect">
+  <div class="card wide">
+    <div class="org" id="selMode">롱기스트</div>
+    <h2>선수 선택</h2>
+    <p class="sub">참가할 선수를 누르세요. 이름은 눌러서 바꿀 수 있습니다.</p>
+    <div class="players" id="players"></div>
+    <div class="opt">
+      <span>1인 샷 수</span>
+      <div class="seg" id="shotSeg">
+        <button type="button" data-n="1">1회</button>
+        <button type="button" data-n="2" class="on">2회</button>
+        <button type="button" data-n="3">3회</button>
+      </div>
+    </div>
+    <div class="row2">
+      <button type="button" class="ghost" id="selBack">처음으로</button>
+      <button type="button" class="go" id="selStart">대결 시작</button>
+    </div>
+  </div>
+</section>
+
+<!-- 결과 -->
+<section class="screen" id="scrResult">
+  <div class="card wide">
+    <div class="org" id="resMode">롱기스트 결과</div>
+    <h2 id="resTitle">우승</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <ol class="rank" id="resList"></ol>
+    <div class="row2">
+      <button type="button" class="ghost" id="resMenu">처음으로</button>
+      <button type="button" class="go" id="resAgain">다시 하기</button>
+    </div>
+  </div>
+</section>
+
+<!-- 순위 보기 -->
+<section class="screen" id="scrBoard">
+  <div class="card wide">
+    <div class="org">현재 순위</div>
+    <ol class="rank" id="boardList"></ol>
+    <div class="row2 one"><button type="button" class="go" id="boardClose">닫기</button></div>
+  </div>
+</section>
+
+<!-- 샷 설정 -->
+<div class="panel" id="panel" hidden>
+  <div class="setup" id="setup">
+    <div class="grp">
+      <span class="lab">클럽</span>
+      <div class="chips clubs" id="clubs"></div>
+    </div>
+    <div class="grp">
+      <span class="lab">스윙</span>
+      <div class="chips" id="swings"></div>
+    </div>
+    <div class="grp speed">
+      <span class="lab">스피드</span>
+      <input type="range" id="speed" min="70" max="110" step="5" value="95" aria-label="스윙 스피드">
+      <b id="speedVal">95%</b>
+    </div>
+    <div class="act">
+      <button type="button" class="aim" id="aimL" aria-label="왼쪽 조준"><i class="ar l"></i></button>
+      <div class="aimv"><span>조준</span><b id="aimVal">정면</b></div>
+      <button type="button" class="aim" id="aimR" aria-label="오른쪽 조준"><i class="ar r"></i></button>
+      <button type="button" class="go swing" id="swingBtn">스윙</button>
+    </div>
+  </div>
+
+  <div class="timing" id="timing" hidden>
+    <p>표시가 가운데 금색 칸에 올 때 누르세요</p>
+    <div class="bar" id="bar">
+      <div class="zone" id="zone"></div>
+      <div class="center"></div>
+      <div class="mark" id="mark"></div>
+      <span class="l">훅</span><span class="r">슬라이스</span>
+    </div>
+    <button type="button" class="go hit" id="hitBtn">지금 치기</button>
+  </div>
+
+  <div class="after" id="after" hidden>
+    <button type="button" class="go" id="nextBtn">다음 선수</button>
+  </div>
+</div>
+
+<div class="loading" id="loading"><span>코스를 준비하고 있습니다</span></div>
+
+<script type="module" src="main.js?v=20261210223503"></script>
+</body>
+</html>
