@@ -28,9 +28,9 @@ const DEFAULT_PLAYERS = [
   { name: '김현우', g: 'm', type: '장타형', hs: 47, acc: 0.13, h: 1.80, look: { shirt: '#f2f1ec', pants: '#2a303c', skin: '#d9a982', hair: '#17130f', cap: '#18284a', shoe: '#f4f4f4' } },
   { name: '이준호', g: 'm', type: '정확형', hs: 42, acc: 0.24, h: 1.74, look: { shirt: '#1d2c4d', pants: '#c9b99a', skin: '#cf9e78', hair: '#1a1612', cap: '#f0eee8', shoe: '#3a2a1e' } },
   { name: '박성민', g: 'm', type: '균형형', hs: 44, acc: 0.18, h: 1.77, look: { shirt: '#8fa9c4', pants: '#3d3f44', skin: '#d4a47e', hair: '#221b15', cap: null,     shoe: '#f4f4f4' } },
-  { name: '최지은', g: 'f', type: '장타형', hs: 38, acc: 0.14, h: 1.68, look: { shirt: '#f4f2ee', pants: '#1c2a48', skin: '#e3b997', hair: '#2a1e16', cap: '#1c2a48', shoe: '#f4f4f4', skirt: true } },
-  { name: '정수아', g: 'f', type: '정확형', hs: 33, acc: 0.26, h: 1.62, look: { shirt: '#c98f97', pants: '#f2f0ea', skin: '#e6bf9f', hair: '#1d1612', cap: null,     shoe: '#f4f4f4', skirt: true } },
-  { name: '한예린', g: 'f', type: '균형형', hs: 35, acc: 0.19, h: 1.65, look: { shirt: '#2f4a3a', pants: '#e9e4d8', skin: '#e0b592', hair: '#3a2a1f', cap: '#f0eee8', shoe: '#f4f4f4' } },
+  { name: '최지은', g: 'f', type: '장타형', hs: 48, acc: 0.14, h: 1.68, look: { shirt: '#f4f2ee', pants: '#1c2a48', skin: '#e3b997', hair: '#2a1e16', cap: '#1c2a48', shoe: '#f4f4f4', skirt: true } },
+  { name: '정수아', g: 'f', type: '정확형', hs: 43, acc: 0.26, h: 1.62, look: { shirt: '#c98f97', pants: '#f2f0ea', skin: '#e6bf9f', hair: '#1d1612', cap: null,     shoe: '#f4f4f4', skirt: true } },
+  { name: '한예린', g: 'f', type: '균형형', hs: 45, acc: 0.19, h: 1.65, look: { shirt: '#2f4a3a', pants: '#e9e4d8', skin: '#e0b592', hair: '#3a2a1f', cap: '#f0eee8', shoe: '#f4f4f4' } },
 ];
 const MARK_COLORS = ['#b39256', '#c0392b', '#2e6fb5', '#e3e1da', '#7a4fa3', '#1f8a70'];
 
