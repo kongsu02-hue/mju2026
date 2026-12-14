@@ -41,6 +41,13 @@ button{font:inherit;font-weight:700;font-size:1.02rem;padding:12px 18px;border:1
 button.ghost{background:transparent;color:var(--gold-soft)}
 .blank{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.92rem;color:rgba(251,250,247,.8)}
 .blank input{width:4.2em;font:inherit;padding:6px;border:1px solid var(--gold);background:#fbfaf7;color:var(--navy)}
+.dl{color:var(--gold-soft);border:1px solid var(--gold);padding:6px 10px;text-decoration:none;font-weight:700;font-size:.92rem}
+button:disabled{opacity:.6;cursor:wait}
+.busy{position:fixed;inset:0;background:rgba(16,32,63,.92);color:#fbfaf7;display:none;align-items:center;justify-content:center;font-size:1.2rem;z-index:50}
+.capturing .busy{display:flex}
+.capturing .sheet{zoom:1}
+.capturing .sheet.S .card{zoom:1;transform:scale(.70707)}
+.capturing .sheet.S .card.c2{top:148.5mm}
 .count{margin-top:12px;font-size:.95rem;color:var(--gold-soft)}
 .guide{margin:18px 0 0;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(255,255,255,.04);font-size:.9rem;line-height:1.7;color:rgba(251,250,247,.85)}
 .guide b{color:var(--gold-soft)}
@@ -122,10 +129,12 @@ button.ghost{background:transparent;color:var(--gold-soft)}
           <label><input type="radio" name="tone" value="navy"><span>네이비 바탕 · 흰 글씨<small>컬러 레이저 권장, 가장자리 흰 여백은 잘라내기</small></span></label>
         </fieldset>
         <div class="btns">
+          <button type="button" id="pdf">PDF 다운로드</button>
           <button type="button" id="print">인쇄하기</button>
           <button type="button" class="ghost" id="reset">예시로 되돌리기</button>
         </div>
         <div class="blank">이름 칸이 빈 명패 <input type="number" id="blankN" min="1" max="60" value="4"> 장 <button type="button" class="ghost" id="printBlank" style="padding:6px 12px;font-size:.92rem">빈 명패 인쇄</button></div>
+        <div class="blank">빈 양식 PDF 받기 <a class="dl" href="blank-large.pdf" download="nameplate-blank-large.pdf">크게(A4 1장)</a> <a class="dl" href="blank-small.pdf" download="nameplate-blank-small.pdf">작게(A4에 2장)</a></div>
       </div>
     </div>
     <div class="guide">
@@ -134,6 +143,7 @@ button.ghost{background:transparent;color:var(--gold-soft)}
     </div>
   </div>
 </div>
+<div class="busy" id="busy">PDF 만드는 중…</div>
 <div class="pv-title">인쇄 미리보기</div>
 <div id="sheets"></div>
 
@@ -220,6 +230,44 @@ button.ghost{background:transparent;color:var(--gold-soft)}
   document.querySelectorAll('input[type=radio]').forEach(function(r){r.addEventListener('change',rebuild);});
   document.getElementById('reset').onclick=function(){ta.value=SAMPLE;refresh();};
   function doPrint(){ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fit();setTimeout(function(){window.print();},50);}); }
+  function saveBlob(blob,name){
+    if(window.navigator&&navigator.msSaveOrOpenBlob){navigator.msSaveOrOpenBlob(blob,name);return;}
+    var u=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=u; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},4000);
+  }
+  function loadScript(src){return new Promise(function(ok,no){var t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t);});}
+  var pdfBtn=document.getElementById('pdf');
+  pdfBtn.onclick=function(){
+    if(!blankMode) refresh();
+    var sheets=[].slice.call(box.querySelectorAll('.sheet'));
+    if(!sheets.length){ alert('명단에 이름을 먼저 적어 주세요.'); return; }
+    var L=val('size')==='L', busy=document.getElementById('busy');
+    pdfBtn.disabled=true;
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve())
+    .then(function(){ return window.html2canvas?0:loadScript('lib/html2canvas.min.js'); })
+    .then(function(){ return window.jspdf?0:loadScript('lib/jspdf.umd.min.js'); })
+    .then(function(){
+      document.body.classList.add('capturing'); fit();
+      var doc=new window.jspdf.jsPDF({orientation:L?'landscape':'portrait',unit:'mm',format:'a4',compress:true});
+      var W=L?297:210,H=L?210:297, i=0;
+      function next(){
+        if(i>=sheets.length) return Promise.resolve();
+        busy.textContent='PDF 만드는 중… '+(i+1)+' / '+sheets.length;
+        return window.html2canvas(sheets[i],{scale:2.6,backgroundColor:null,logging:false}).then(function(c){
+          if(i) doc.addPage();
+          doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H,undefined,'FAST');
+          i++; return next();
+        });
+      }
+      return next().then(function(){
+        var n=blankMode?('blank-'+blankMode):(parse().length+'');
+        saveBlob(doc.output('blob'),'nameplate-'+(L?'large':'small')+'-'+n+'.pdf');
+      });
+    })
+    .catch(function(e){ alert('PDF를 만들지 못했습니다. 인쇄하기에서 \'PDF로 저장\'을 이용해 주세요.'); console.error(e); })
+    .then(function(){ document.body.classList.remove('capturing'); busy.textContent='PDF 만드는 중…'; pdfBtn.disabled=false; zoom(); });
+  };
   document.getElementById('print').onclick=function(){ refresh(); doPrint(); };
   document.getElementById('printBlank').onclick=function(){ buildBlank(); doPrint(); };
   window.addEventListener('afterprint',function(){ if(blankMode) refresh(); });
