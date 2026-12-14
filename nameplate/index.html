@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>행사 명패 만들기 · 2026 총동문회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<style id="pagesize">@page{size:A4 landscape;margin:0}</style>
+<style>
+:root{
+  --navy:#10203f; --gold:#a8894f; --gold-soft:#d6c095; --paper:#fff; --white:#fbfaf7;
+  --f-title:"Noto Serif KR",serif; --f-body:"IBM Plex Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--f-body);color:var(--navy);background:#e9e6df;word-break:keep-all}
+
+/* ---------- 화면용 조작판 ---------- */
+.panel{background:var(--navy);color:var(--white);padding:14px 18px 22px}
+.panel .in{max-width:980px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gold);padding-bottom:10px}
+.top a{color:var(--gold-soft);text-decoration:none}
+.top span{font-family:var(--f-title);font-size:.85rem;color:var(--gold-soft);letter-spacing:.08em}
+h1{font-family:var(--f-title);font-weight:900;font-size:1.9rem;letter-spacing:.1em;margin:22px 0 6px}
+.lead{margin:0 0 18px;color:rgba(251,250,247,.82);line-height:1.6}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:22px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+label.t{display:block;font-weight:700;margin:0 0 6px}
+.hint{font-size:.86rem;color:rgba(251,250,247,.7);margin:6px 0 0;line-height:1.55}
+textarea{width:100%;min-height:210px;font:inherit;font-size:1.05rem;line-height:1.6;padding:10px 12px;border:1px solid var(--gold);background:#fbfaf7;color:var(--navy);border-radius:0}
+fieldset{border:1px solid rgba(214,192,149,.55);margin:0 0 14px;padding:10px 12px 12px}
+legend{padding:0 6px;color:var(--gold-soft);font-size:.9rem}
+fieldset label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer;line-height:1.45}
+fieldset label small{display:block;color:rgba(251,250,247,.65)}
+input[type=radio],input[type=checkbox]{accent-color:var(--gold);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+button{font:inherit;font-weight:700;font-size:1.02rem;padding:12px 18px;border:1px solid var(--gold);background:var(--gold);color:var(--navy);cursor:pointer;border-radius:0}
+button.ghost{background:transparent;color:var(--gold-soft)}
+.blank{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:.92rem;color:rgba(251,250,247,.8)}
+.blank input{width:4.2em;font:inherit;padding:6px;border:1px solid var(--gold);background:#fbfaf7;color:var(--navy)}
+.count{margin-top:12px;font-size:.95rem;color:var(--gold-soft)}
+.guide{margin:18px 0 0;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(255,255,255,.04);font-size:.9rem;line-height:1.7;color:rgba(251,250,247,.85)}
+.guide b{color:var(--gold-soft)}
+.pv-title{max-width:980px;margin:22px auto 8px;padding:0 18px;font-weight:700;color:#5b5f6a;font-size:.92rem}
+#sheets{max-width:980px;margin:0 auto;padding:0 18px 60px;display:grid;gap:18px}
+.sheet-wrap{background:#fff;box-shadow:0 0 0 1px #d4cfc4}
+
+/* ---------- 인쇄 용지 ---------- */
+.sheet{position:relative;background:var(--paper);overflow:hidden;color:var(--navy)}
+.sheet.L{width:297mm;height:209.6mm}
+.sheet.S{width:210mm;height:296.6mm}
+.card{position:absolute;left:0;width:297mm;height:210mm;transform-origin:0 0}
+.sheet.S .card{zoom:.70707}
+.sheet.S .card.c2{top:210mm}
+.face{position:absolute;left:0;width:297mm;height:105mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.face.back{top:0;transform:rotate(180deg)}
+.face.front{top:105mm}
+.frame{position:absolute;inset:7mm;border:.45mm solid var(--gold)}
+.frame::after{content:"";position:absolute;inset:1.4mm;border:.2mm solid var(--gold)}
+.head{position:relative;display:flex;align-items:center;gap:3mm;margin-top:1mm}
+.head img{width:12mm;height:12mm}
+.head .org{font-family:var(--f-title);font-weight:700;font-size:4.6mm;letter-spacing:.14em;color:var(--navy)}
+.rule{position:relative;width:46mm;height:1.3mm;border-top:.2mm solid var(--gold);border-bottom:.2mm solid var(--gold);margin:3.2mm 0 0}
+.nm{position:relative;font-family:var(--f-title);font-weight:900;line-height:1.12;white-space:nowrap;color:var(--navy);letter-spacing:.22em;padding-left:.22em;margin:2mm 0 0}
+.nm.blank{width:170mm;height:33mm;border-bottom:.3mm solid var(--gold);padding:0}
+.sub{position:relative;font-family:var(--f-title);font-weight:700;font-size:7.4mm;letter-spacing:.12em;color:var(--gold);min-height:0;margin-top:1mm}
+.sub:empty{display:none}
+.foot{position:absolute;bottom:11.6mm;left:0;right:0;font-size:3.3mm;letter-spacing:.2em;color:var(--gold)}
+/* 접는 선·자르는 선 */
+.fold{position:absolute;left:0;right:0;top:105mm;border-top:.2mm dashed #b8b2a6;z-index:2}
+.fold span,.cut span{position:absolute;left:1.6mm;top:-2.4mm;font-size:2.6mm;background:var(--paper);padding:0 1mm;color:#8d887c;letter-spacing:.1em}
+.cut{position:absolute;left:0;right:0;top:148.5mm;border-top:.25mm dashed #8d887c;z-index:3}
+
+/* 네이비 바탕 */
+.navy .sheet{--paper:var(--navy)}
+.navy .head .org{color:var(--gold-soft)}
+.navy .nm{color:#fbfaf7}
+.navy .sub,.navy .foot{color:var(--gold-soft)}
+.navy .frame,.navy .frame::after,.navy .rule{border-color:var(--gold-soft)}
+.navy .fold{border-color:rgba(214,192,149,.6)}
+.navy .fold span,.navy .cut span{color:var(--gold-soft)}
+.navy .nm.blank{border-color:var(--gold-soft)}
+
+@media screen{
+  .sheet{zoom:var(--z,.5)}
+}
+@media print{
+  body{background:#fff}
+  .panel,.pv-title{display:none!important}
+  #sheets{display:block;max-width:none;margin:0;padding:0}
+  .sheet-wrap{box-shadow:none;break-after:page;page-break-after:always}
+  .sheet-wrap:last-child{break-after:auto;page-break-after:auto}
+  .sheet{zoom:1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="in">
+    <div class="top"><a href="../">‹ 행사 홈</a><span>명지대학원 보안·안보학과 총동문회</span></div>
+    <h1>행사 명패 만들기</h1>
+    <p class="lead">이름만 적으면 A4에 맞춘 삼각 접이식 테이블 명패가 만들어집니다. 접으면 앞뒤 양쪽에서 이름이 바로 읽힙니다.</p>
+    <div class="grid">
+      <div>
+        <label class="t" for="list">명단 (한 줄에 한 분)</label>
+        <textarea id="list" spellcheck="false"></textarea>
+        <p class="hint">이름만 적어도 됩니다. 직함이나 기수를 넣으려면 쉼표 뒤에 적으세요.<br>예) <b>강태영, 사무국장</b> · <b>홍길동, 제5기</b> · 엑셀에서 두 칸을 복사해 붙여 넣어도 됩니다.</p>
+        <div class="count" id="count"></div>
+      </div>
+      <div>
+        <fieldset>
+          <legend>크기</legend>
+          <label><input type="radio" name="size" value="L" checked><span>크게 · A4 한 장에 한 분<small>접으면 297×105mm, 헤드테이블·내빈석용</small></span></label>
+          <label><input type="radio" name="size" value="S"><span>작게 · A4 한 장에 두 분<small>자른 뒤 접으면 210×74mm, 일반 테이블용</small></span></label>
+        </fieldset>
+        <fieldset>
+          <legend>바탕</legend>
+          <label><input type="radio" name="tone" value="white" checked><span>흰 바탕 · 네이비 글씨<small>잉크가 적게 들고 일반 프린터에 알맞음</small></span></label>
+          <label><input type="radio" name="tone" value="navy"><span>네이비 바탕 · 흰 글씨<small>컬러 레이저 권장, 가장자리 흰 여백은 잘라내기</small></span></label>
+        </fieldset>
+        <div class="btns">
+          <button type="button" id="print">인쇄하기</button>
+          <button type="button" class="ghost" id="reset">예시로 되돌리기</button>
+        </div>
+        <div class="blank">이름 칸이 빈 명패 <input type="number" id="blankN" min="1" max="60" value="4"> 장 <button type="button" class="ghost" id="printBlank" style="padding:6px 12px;font-size:.92rem">빈 명패 인쇄</button></div>
+      </div>
+    </div>
+    <div class="guide">
+      <b>인쇄 설정</b> 용지 A4 · 배율 100%(실제 크기) · 여백 없음 · ‘배경 그래픽’ 켜기 · 단면 인쇄<br>
+      <b>접는 법</b> 가운데 점선을 따라 인쇄면이 바깥으로 오도록 반으로 접어 세웁니다. 두꺼운 종이(150g 이상)를 쓰면 잘 섭니다.
+    </div>
+  </div>
+</div>
+<div class="pv-title">인쇄 미리보기</div>
+<div id="sheets"></div>
+
+<script>
+(function(){
+  var KEY='nameplate-list-v1';
+  var SAMPLE='강태영, 사무국장\n박용철, 재정국장\n홍길동, 제5기';
+  var ta=document.getElementById('list'), box=document.getElementById('sheets');
+  var cnt=document.getElementById('count');
+  var blankMode=0;
+  try{ ta.value=localStorage.getItem(KEY)||SAMPLE; }catch(e){ ta.value=SAMPLE; }
+
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function parse(){
+    return ta.value.split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean).map(function(l){
+      var m=l.split(/\s*[,\t\/|]\s*/);
+      return {name:m[0], sub:m.slice(1).filter(Boolean).join(' · ')};
+    });
+  }
+  function val(n){var r=document.querySelector('input[name='+n+']:checked');return r?r.value:'';}
+
+  function face(p,cls){
+    var nm=p?'<div class="nm">'+esc(p.name)+'</div><div class="sub">'+esc(p.sub||'')+'</div>':'<div class="nm blank"></div>';
+    return '<div class="face '+cls+'"><div class="frame"></div>'+
+      '<div class="head"><img src="logo.png" alt=""><span class="org">명지대학원 보안·안보학과 총동문회</span></div>'+
+      '<div class="rule"></div>'+nm+
+      '<div class="foot">2026 정기 총회 및 송년의 밤 · 2026. 12. 16.</div></div>';
+  }
+  function card(p,extra){
+    return '<div class="card '+(extra||'')+'">'+face(p,'back')+face(p,'front')+'<div class="fold"><span>접는 선</span></div></div>';
+  }
+
+  function build(people){
+    var size=val('size'), tone=val('tone');
+    document.body.classList.toggle('navy',tone==='navy');
+    document.getElementById('pagesize').textContent='@page{size:A4 '+(size==='L'?'landscape':'portrait')+';margin:0}';
+    var html='';
+    if(size==='L'){
+      people.forEach(function(p){html+='<div class="sheet-wrap"><div class="sheet L">'+card(p)+'</div></div>';});
+    }else{
+      for(var i=0;i<people.length;i+=2){
+        html+='<div class="sheet-wrap"><div class="sheet S">'+card(people[i])+
+          (i+1<people.length?card(people[i+1],'c2'):'')+
+          '<div class="cut"><span>✂ 자르는 선</span></div></div></div>';
+      }
+    }
+    box.innerHTML=html;
+    fit(); zoom();
+  }
+  // 이름 길이에 맞춰 글자 크기 자동 조절 (mm 단위, 최대 40mm)
+  function fit(){
+    var PX=96/25.4;
+    box.querySelectorAll('.nm:not(.blank)').forEach(function(el){
+      var len=el.textContent.length;
+      el.style.letterSpacing=len<=3?'.22em':len<=4?'.12em':'.04em';
+      el.style.paddingLeft=el.style.letterSpacing;
+      var fs=36; el.style.fontSize=fs+'mm';
+      var max=250*PX, cur=el.offsetWidth; // offsetWidth는 zoom·scale 영향 없는 원래 크기
+      if(cur>max){ fs=Math.max(14,fs*max/cur); el.style.fontSize=fs+'mm'; }
+    });
+  }
+  function zoom(){
+    var w=box.clientWidth-36; if(w<100) w=box.clientWidth;
+    box.querySelectorAll('.sheet').forEach(function(s){
+      var mm=s.classList.contains('L')?297:210;
+      s.style.setProperty('--z',Math.min(1,w/(mm*96/25.4)).toFixed(4));
+    });
+  }
+  function refresh(){
+    blankMode=0;
+    var ppl=parse();
+    try{localStorage.setItem(KEY,ta.value);}catch(e){}
+    cnt.textContent='명패 '+ppl.length+'장 · A4 '+(val('size')==='L'?ppl.length:Math.ceil(ppl.length/2))+'장';
+    build(ppl);
+  }
+  function rebuild(){ if(blankMode) buildBlank(); else refresh(); }
+  function buildBlank(){
+    var n=Math.max(1,Math.min(60,parseInt(document.getElementById('blankN').value,10)||1));
+    blankMode=n; var a=[]; for(var i=0;i<n;i++) a.push(null);
+    cnt.textContent='빈 명패 '+n+'장 · A4 '+(val('size')==='L'?n:Math.ceil(n/2))+'장';
+    build(a);
+  }
+  ta.addEventListener('input',refresh);
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.addEventListener('change',rebuild);});
+  document.getElementById('reset').onclick=function(){ta.value=SAMPLE;refresh();};
+  function doPrint(){ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){fit();setTimeout(function(){window.print();},50);}); }
+  document.getElementById('print').onclick=function(){ refresh(); doPrint(); };
+  document.getElementById('printBlank').onclick=function(){ buildBlank(); doPrint(); };
+  window.addEventListener('afterprint',function(){ if(blankMode) refresh(); });
+  window.addEventListener('resize',zoom);
+  refresh();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
