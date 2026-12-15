@@ -9,7 +9,7 @@ var RSVP = (function(){
   var RELAY = qs.get('relay') || 'https://ntfy.sh';
   var TOPIC = 'mju2026-rsvp-SwwkQW_TpXib_w';
   var PUB = {kty:'EC',crv:'P-256',x:'oTf9wYRdjDtmswPJHbaIT5qRteYFmSyrznEvFV2pwSg',y:'eqxNDIp9tvL0hEr-SH9MqEn_jioUYYedAKAkp5eZGJc',ext:true};
-  var ENC = {salt:'9a5q8SctOdXePYQyf3Xvsg==',iv:'OfHTBfcwRoMYMeau',ct:'45hxJbPXCSmv1aoMMMldmAlkfxuvlMUS+raOH7JnzB0hCFf+lH/2aUxtj1bmrBHFYwl6FsIX6XKCkiBaPLDB01vBVZgu8NVchtYReGqVM42na//3hw0lRdcwHmFPY28kZuCAKM+lzRbYcN45S1Ea/2+9ToOuH7OStvrW6SKKOFhHlTTK6fBUFgWGhgrEsKvBDKSYezp7QzRpUOxPTTI0nZ8Yqi997oXvfG10xP+TS0TLPt/8QDI5quE3En507kwdS/+CqmxryiB9/QiIgvtI5i5zeSXTol2kC1LeJgW9lIFGU28='};
+  var ENC = {salt:'5XkPU6/e35muyTiP0fBI+w==',iv:'6oKECwUIL3N1aDu8',ct:'hlY7CE2w9NesuJo7ECv00+Fzdj97uaN26t4wNHOxLArniSshbAghGOu+QjlvDMlmwBh+EocXiYTf+PJPCRgDdI3aMZEqwGJRR1N7d/b7xqkghG+/OOF0d5wBk1T4UNeE0TbU2eSTsfGnkBrGsq7nHSbHKFaWXCzuacbmBrAS3klupR8iBNdtOfGECOjNE+3HCZ9UJpW7GJg+WarD3lftOGtcipKHCPSBxM9Z1FyIMyp97VMqBZo+cVnkXCg7tPDQs03HNwsx8dUPJbPdYLfzQbUZVFFrEy2R4MmS9nRxw5IVW8g='};
   var STALE = 5*3600;      // 이보다 오래 다시 안 올라온 암호문은 다시 올림 (보관 12시간)
   var CHUNK = 3300;        // ntfy 본문 4096바이트 제한 아래로 나눠 올림
   var subtle = window.crypto && crypto.subtle;
