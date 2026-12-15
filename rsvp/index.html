@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261215124953">
+<meta name="description" content="2026 총동문회 정기 총회 및 송년의 밤 · 최종 참석 여부를 알려 주세요">
+<meta property="og:title" content="최종 참석 여부 · 2026 총동문회 송년의 밤">
+<meta property="og:description" content="12월 16일(수) 17:30 양재역 인근 오선채 · 이름을 적고 참석/불참을 눌러 주세요">
+<meta property="og:image" content="https://kongsu02-hue.github.io/mju2026/poster/poster.jpg">
+<script>
+(function(){
+  var BUILD="20261215124953";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>최종 참석 여부 · 2026 총동문회 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=20261215124953">
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="../"><img src="../images/logo.png" alt="" width="240" height="240"><span>명지대학원 보안·안보학과 총동문회</span></a>
+  <div class="frame"><div class="frame-in">
+    <span class="plaque">최종 확인</span>
+    <h1>참석 여부를<br>알려 주세요</h1>
+    <p class="lead">자리·식사·기념품 준비를 위해 최종 인원을 확인합니다.</p>
+    <dl class="facts">
+      <div><dt>일시</dt><dd>12월 16일(수) 오후 5시 30분</dd></div>
+      <div><dt>장소</dt><dd>양재역 인근 오선채</dd></div>
+      <div><dt>참석비</dt><dd>1인 3만원 (기념품 증정)</dd></div>
+    </dl>
+    <div class="rule" aria-hidden="true"></div>
+
+    <form id="form" autocomplete="on" novalidate>
+      <div class="prev" id="prev" hidden></div>
+      <label class="f" for="name">성함</label>
+      <input type="text" id="name" name="name" maxlength="20" autocomplete="name" placeholder="예: 홍길동" required>
+      <label class="f" id="choiceLabel">참석 여부</label>
+      <div class="choice" role="radiogroup" aria-labelledby="choiceLabel">
+        <input type="radio" name="a" id="a1" value="1"><label for="a1">참석합니다<small>12월 16일 뵙겠습니다</small></label>
+        <input type="radio" name="a" id="a0" value="0"><label for="a0">불참합니다<small>이번에는 어렵습니다</small></label>
+      </div>
+      <button class="btn" type="submit" id="send">제출하기</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+      <p class="note">제출한 이름과 참석 여부는 사무국에서만 볼 수 있습니다. 마음이 바뀌면 같은 이름으로 다시 제출해 주세요. 마지막 제출로 정리됩니다.</p>
+    </form>
+
+    <div class="done" id="done" aria-live="polite">
+      <span class="plaque">제출 완료</span>
+      <p class="big" id="doneText"></p>
+      <p class="lead" id="doneSub"></p>
+      <a class="btn" href="../">행사 안내로 돌아가기</a>
+      <button class="btn line" type="button" id="again">다시 제출하기</button>
+    </div>
+  </div></div>
+  <p class="foot">제출이 안 되면 사무국장 강태영 <a id="sms" href="sms:010-5070-9522">010-5070-9522</a>로 문자 주세요</p>
+</main>
+<script src="rsvp.js?v=20261215124953"></script>
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var KEY='mju2026-rsvp-mine';
+  var dev; try{ dev=localStorage.getItem('mju2026-dev')||Math.random().toString(36).slice(2,10); localStorage.setItem('mju2026-dev',dev); }catch(e){ dev='x'; }
+  function fmt(t){ var d=new Date(t); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  function showPrev(){
+    var p=null; try{ p=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){}
+    if(!p){ $('prev').hidden=true; return; }
+    $('prev').hidden=false;
+    $('prev').textContent='이 휴대폰에서 '+fmt(p.t)+'에 '+p.n+' 님 '+(p.a?'참석':'불참')+'으로 제출했습니다. 바꾸려면 다시 제출해 주세요.';
+    if(!$('name').value) $('name').value=p.n;
+  }
+  function smsLink(n,a){ var body='[송년의 밤 참석 여부] '+(n||'')+' '+(a===1?'참석':a===0?'불참':''); $('sms').href='sms:010-5070-9522?&body='+encodeURIComponent(body); }
+  showPrev();
+  if(!RSVP.supported()){ $('msg').className='msg err'; $('msg').textContent='이 브라우저에서는 제출이 되지 않습니다. 아래 번호로 문자 주세요.'; $('send').disabled=true; }
+
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('name').value.replace(/\s+/g,' ').trim();
+    var c=document.querySelector('input[name=a]:checked');
+    var msg=$('msg'); msg.className='msg';
+    if(!n){ msg.className='msg err'; msg.textContent='성함을 적어 주세요'; $('name').focus(); return; }
+    if(!c){ msg.className='msg err'; msg.textContent='참석 또는 불참을 골라 주세요'; return; }
+    var a=+c.value, entry={n:n,a:a,t:Date.now(),d:dev};
+    smsLink(n,a);
+    $('send').disabled=true; msg.textContent='보내는 중…';
+    RSVP.submit(entry).then(function(){
+      try{ localStorage.setItem(KEY,JSON.stringify({n:n,a:a,t:entry.t})); }catch(e){}
+      $('form').hidden=true; $('done').className='done on';
+      $('doneText').innerHTML=''; var b=document.createElement('b'); b.textContent=n;
+      $('doneText').appendChild(b); $('doneText').appendChild(document.createTextNode(' 님, '+(a?'참석':'불참')+'으로'));
+      $('doneText').appendChild(document.createElement('br')); $('doneText').appendChild(document.createTextNode('전해졌습니다'));
+      $('doneSub').textContent = a ? '12월 16일(수) 오후 5시 30분, 오선채에서 뵙겠습니다.' : '다음 모임에서 꼭 뵙겠습니다. 감사합니다.';
+      msg.textContent='';
+    }).catch(function(){
+      msg.className='msg err'; msg.textContent='전송이 되지 않았습니다. 잠시 후 다시 눌러 주시거나 아래 번호로 문자 주세요.';
+    }).then(function(){ $('send').disabled=false; });
+  });
+  $('again').addEventListener('click',function(){ $('done').className='done'; $('form').hidden=false; showPrev(); });
+  // 보관 시간 이어 주기 (조용히, 실패해도 무시)
+  if(RSVP.supported()) setTimeout(function(){ RSVP.carry().catch(function(){}); }, 1500);
+})();
+</script>
+</body>
+</html>

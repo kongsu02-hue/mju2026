@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261215124953">
+<meta name="robots" content="noindex,nofollow">
+<script>
+(function(){
+  var BUILD="20261215124953";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>참석 명단 · 사무국</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=20261215124953">
+</head>
+<body class="admin">
+<div class="lock" id="lock">
+  <form id="lockForm" autocomplete="off">
+    <span class="plaque">사무국 전용</span>
+    <h2>참석 명단</h2>
+    <p>비밀번호를 입력하세요</p>
+    <input type="password" id="pin" inputmode="numeric" aria-label="비밀번호" autofocus>
+    <button class="btn" type="submit" id="pinBtn">열기</button>
+    <p class="msg" id="lockMsg" aria-live="polite"></p>
+  </form>
+</div>
+
+<main class="wrap" id="main" hidden>
+  <a class="top" href="../../"><img src="../../images/logo.png" alt="" width="240" height="240"><span>명지대학원 보안·안보학과 총동문회</span></a>
+  <span class="plaque">사무국 전용</span>
+  <h1>최종 참석 명단</h1>
+  <p class="status" id="status" aria-live="polite">불러오는 중…</p>
+  <div class="stats">
+    <div class="yes"><b id="cYes">0</b><span>참석</span></div>
+    <div><b id="cNo">0</b><span>불참</span></div>
+    <div><b id="cAll">0</b><span>응답 합계</span></div>
+  </div>
+  <div class="tools">
+    <button type="button" class="solid" id="reload">새로고침</button>
+    <button type="button" id="copy">참석 명단 복사</button>
+    <button type="button" id="csv">엑셀(CSV) 내려받기</button>
+    <button type="button" id="print">인쇄</button>
+  </div>
+
+  <h2 class="sub">참석 <span id="hYes"></span></h2>
+  <div id="yesBox"></div>
+  <h2 class="sub">불참 <span id="hNo"></span></h2>
+  <div id="noBox"></div>
+
+  <p class="note">· 같은 이름(띄어쓰기 무시)으로 여러 번 제출하면 마지막 제출만 셉니다. ‘변경’ 표시는 앞서 다른 답을 냈던 분입니다.<br>
+  · 이 화면은 30초마다 새 제출을 확인합니다. 받은 명단은 이 기기에도 보관되어, 이 화면을 다시 열면 자동으로 이어집니다.<br>
+  · ‘지우기’는 이 기기 화면에서만 감춥니다(장난·시험 제출 정리용).<br>
+  · 행사 전까지 이 화면을 하루 두어 번(예: 저녁, 다음 날 아침) 열어 두면 명단이 안전하게 유지됩니다.</p>
+</main>
+
+<script src="../rsvp.js?v=20261215124953"></script>
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var SKEY='mju2026-rsvp-seals', HKEY='mju2026-rsvp-hidden', PKEY='mju2026-rsvp-pin';
+  var priv=null, opened={}, lastCarry=0, busy=false;
+  function load(k){ try{ return JSON.parse(localStorage.getItem(k)||'[]'); }catch(e){ return []; } }
+  function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function norm(n){ return String(n||'').replace(/\s+/g,''); }
+  function fmt(t){ var d=new Date(t); return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+
+  function people(){
+    var hidden={}; load(HKEY).forEach(function(s){ hidden[s]=1; });
+    var g={};
+    Object.keys(opened).forEach(function(s){
+      var e=opened[s]; if(!e||hidden[s]) return;
+      var k=norm(e.n); if(!k) return;
+      (g[k]=g[k]||[]).push({s:s,n:String(e.n).slice(0,30),a:e.a?1:0,t:+e.t||0});
+    });
+    return Object.keys(g).map(function(k){
+      var l=g[k].sort(function(x,y){ return x.t-y.t; }), last=l[l.length-1];
+      var changed=l.some(function(x){ return x.a!==last.a; });
+      return {k:k,n:last.n,a:last.a,t:last.t,changed:changed,seals:l.map(function(x){ return x.s; })};
+    }).sort(function(x,y){ return x.n.localeCompare(y.n,'ko'); });
+  }
+  function table(list){
+    if(!list.length){ var d=document.createElement('div'); d.className='empty'; d.textContent='아직 없습니다'; return d; }
+    var t=document.createElement('table');
+    t.innerHTML='<thead><tr><th>번호</th><th>성함</th><th>답</th><th>제출 시각</th><th class="act"></th></tr></thead>';
+    var tb=document.createElement('tbody');
+    list.forEach(function(p,i){
+      var tr=document.createElement('tr');
+      var c1=document.createElement('td'); c1.className='no'; c1.textContent=i+1;
+      var c2=document.createElement('td'); c2.className='nm'; c2.textContent=p.n;
+      var c3=document.createElement('td'); var tg=document.createElement('span'); tg.className='tag '+(p.a?'y':'n'); tg.textContent=p.a?'참석':'불참'; c3.appendChild(tg);
+      if(p.changed){ var ch=document.createElement('span'); ch.className='chg'; ch.textContent='변경'; c3.appendChild(ch); }
+      var c4=document.createElement('td'); c4.className='when'; c4.textContent=fmt(p.t);
+      var c5=document.createElement('td'); c5.className='act'; var b=document.createElement('button'); b.type='button'; b.textContent='지우기';
+      b.addEventListener('click',function(){ if(!confirm(p.n+' 님을 이 기기 명단에서 지울까요?')) return; save(HKEY,load(HKEY).concat(p.seals)); render(); });
+      c5.appendChild(b);
+      [c1,c2,c3,c4,c5].forEach(function(c){ tr.appendChild(c); }); tb.appendChild(tr);
+    });
+    t.appendChild(tb); return t;
+  }
+  var cur=[];
+  function render(){
+    cur=people();
+    var yes=cur.filter(function(p){ return p.a; }), no=cur.filter(function(p){ return !p.a; });
+    $('cYes').textContent=yes.length; $('cNo').textContent=no.length; $('cAll').textContent=cur.length;
+    $('hYes').textContent=yes.length+'명'; $('hNo').textContent=no.length+'명';
+    $('yesBox').replaceChildren(table(yes)); $('noBox').replaceChildren(table(no));
+  }
+  function setStatus(t,err){ $('status').textContent=t; $('status').className='status'+(err?' err':''); }
+
+  function refresh(){
+    if(busy) return; busy=true;
+    var local=load(SKEY);
+    RSVP.fetchAll().then(function(seen){
+      var set={}; local.forEach(function(s){ set[s]=1; }); Object.keys(seen).forEach(function(s){ set[s]=1; });
+      var all=Object.keys(set); save(SKEY,all);
+      var todo=all.filter(function(s){ return !(s in opened); });
+      return Promise.all(todo.map(function(s){ return RSVP.open(priv,s).then(function(e){ opened[s]=e; },function(){ opened[s]=null; }); })).then(function(){
+        render(); setStatus('마지막 확인 '+fmt(Date.now())+' · 30초마다 자동 확인');
+        if(Date.now()-lastCarry>20*60*1000){ lastCarry=Date.now(); return RSVP.carry(all).catch(function(){}); }
+      });
+    }).catch(function(){
+      Promise.all(local.filter(function(s){ return !(s in opened); }).map(function(s){ return RSVP.open(priv,s).then(function(e){ opened[s]=e; },function(){ opened[s]=null; }); })).then(render);
+      setStatus('중계 서버에 연결되지 않아 이 기기에 보관된 명단을 보여 줍니다. 잠시 후 새로고침해 주세요.',true);
+    }).then(function(){ busy=false; });
+  }
+  function start(pin){
+    $('lockMsg').textContent='확인 중…'; $('pinBtn').disabled=true;
+    return RSVP.unlock(pin).then(function(k){
+      priv=k; try{ sessionStorage.setItem(PKEY,pin); }catch(e){}
+      $('lock').hidden=true; $('main').hidden=false;
+      refresh(); setInterval(refresh,30000);
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden) refresh(); });
+    }).catch(function(){ $('lockMsg').textContent='비밀번호가 맞지 않습니다'; $('pin').value=''; $('pin').focus(); })
+      .then(function(){ $('pinBtn').disabled=false; });
+  }
+  if(!RSVP.supported()){ $('lockMsg').textContent='이 브라우저에서는 열 수 없습니다. 최신 크롬·사파리·삼성 인터넷을 써 주세요.'; }
+  $('lockForm').addEventListener('submit',function(e){ e.preventDefault(); var p=$('pin').value.trim(); if(p) start(p); });
+  try{ var sp=sessionStorage.getItem(PKEY); if(sp) start(sp); }catch(e){}
+
+  $('reload').addEventListener('click',refresh);
+  $('print').addEventListener('click',function(){ window.print(); });
+  $('copy').addEventListener('click',function(){
+    var yes=cur.filter(function(p){ return p.a; });
+    var txt='송년의 밤 참석 '+yes.length+'명\n'+yes.map(function(p,i){ return (i+1)+'. '+p.n; }).join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){ setStatus('참석 명단을 복사했습니다'); },function(){ prompt('아래 내용을 복사하세요',txt); });
+  });
+  $('csv').addEventListener('click',function(){
+    var rows=[['번호','성함','참석여부','제출시각','변경여부']];
+    cur.slice().sort(function(x,y){ return y.a-x.a || x.n.localeCompare(y.n,'ko'); }).forEach(function(p,i){
+      var d=new Date(p.t); rows.push([i+1,p.n,p.a?'참석':'불참',d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),p.changed?'변경':'']);
+    });
+    var csv='﻿'+rows.map(function(r){ return r.map(function(v){ v=String(v); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }).join(','); }).join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download='송년의밤_참석명단.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+})();
+</script>
+</body>
+</html>
