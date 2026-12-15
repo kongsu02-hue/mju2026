@@ -295,7 +295,7 @@
     joining=true; err.textContent='참가 신청 중…'; document.getElementById('mxJoin').disabled=true;
     var extra = cfg.extraValue ? String(cfg.extraValue()||'') : '';
     postRetry({t:'join',sid:s.sid,pid:me.pid,name:nm,extra:extra},3).then(function(){
-      joining=false; setJoined(s.sid);
+      joining=false; setJoined(s.sid); recordAttend(nm);
       // 중계에서 돌아오기 전에도 바로 대기 화면으로
       if(!s.joins[me.pid]){ s.order.push(me.pid); s.joins[me.pid]={name:nm,extra:extra}; }
       else s.joins[me.pid].name=nm;
@@ -303,6 +303,18 @@
     }).catch(function(){
       joining=false; err.textContent='전송에 실패했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요'; var b=document.getElementById('mxJoin'); if(b) b.disabled=false;
     });
+  }
+  // 게임에 참가한 사람은 사무국 '최종 참석 명단'(rsvp/list/)에도 참석으로 올림. 이 기기에서 같은 이름은 한 번만.
+  // 명단 화면이 같은 이름(띄어쓰기 무시)을 한 사람으로 묶습니다.
+  function recordAttend(nm){
+    var key=nm.replace(/\s+/g,'');
+    try{ if(localStorage.getItem('mju2026-match-rsvp')===key) return; }catch(e){}
+    function go(){
+      if(!window.RSVP||!RSVP.supported()) return;
+      RSVP.submit({n:nm,a:1,t:Date.now(),d:me.pid,src:'game'}).then(function(){ try{ localStorage.setItem('mju2026-match-rsvp',key); }catch(e){} }).catch(function(){});
+    }
+    if(window.RSVP){ go(); return; }
+    var sc=document.createElement('script'); sc.src=ROOT+'rsvp/rsvp.js'; sc.onload=go; document.head.appendChild(sc);
   }
   function renderJoined(s){
     var n=s.order.length, key='joined:'+s.sid+':'+n+':'+me.name;
