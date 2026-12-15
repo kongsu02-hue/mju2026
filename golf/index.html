@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261215183629">
+<meta name="build" content="20261215221330">
 <meta name="description" content="2026 총동문회 송년의 밤 레크리에이션 · 동문 골프 대결 (롱기스트 · 니어리스트)">
 <script>
 (function(){
-  var BUILD="20261215183629";
-  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  var BUILD="20261215221330";
+  try{ var q0=new URLSearchParams(location.search); if(q0.has('v')){ q0.delete('v'); var r0=q0.toString(); history.replaceState(null,'',location.pathname+(r0?'?'+r0:'')+location.hash); } }catch(e){}
   try{
     fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
       if(j&&j.build&&j.build!==BUILD){
         var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
-        location.replace(location.pathname+'?v='+j.build+location.hash);
+        var q1=new URLSearchParams(location.search); q1.set('v',j.build); location.replace(location.pathname+'?'+q1.toString()+location.hash);
       }
     }).catch(function(){});
   }catch(e){}
@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20261215183629">
+<link rel="stylesheet" href="style.css?v=20261215221330">
+<link rel="stylesheet" href="../match/match.css?v=20261215221330">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
 <body>
@@ -175,6 +176,7 @@
 
 <div class="loading" id="loading"><span>코스를 준비하고 있습니다</span></div>
 
-<script type="module" src="main.js?v=20261215183629"></script>
+<script src="../match/match.js?v=20261215221330"></script>
+<script type="module" src="main.js?v=20261215221330"></script>
 </body>
 </html>

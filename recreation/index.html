@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261215183629">
+<meta name="build" content="20261215221330">
 <meta name="description" content="2026 총동문회 송년의 밤 레크리에이션 · 게임 고르기">
 <script>
 (function(){
-  var BUILD="20261215183629";
+  var BUILD="20261215221330";
   try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
   try{
     fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -44,12 +44,18 @@ body{background:var(--navy);color:var(--white);font-family:var(--f-body);word-br
 .list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .game{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:16px;padding:20px 18px;border:1px solid var(--gold);outline:1px solid rgba(179,146,86,.35);outline-offset:3px;color:var(--white);text-decoration:none;background:transparent}
 .game:active,.game:hover{background:var(--navy-deep)}
+.game.live:active,.game.live:hover{background:var(--gold-soft)}
 .no{font-family:var(--f-num);font-weight:600;font-size:2.4rem;line-height:1;color:var(--gold);text-align:center;border-right:1px solid rgba(179,146,86,.5);padding-right:10px}
 .game h2{margin:0 0 4px;font-family:var(--f-title);font-weight:700;font-size:1.45rem;letter-spacing:.04em}
 .game p{margin:0;font-size:.95rem;line-height:1.5;color:rgba(251,250,247,.75)}
 .go{font-size:1rem;color:var(--gold-soft);white-space:nowrap}
 .game.soon{opacity:.55;pointer-events:none;border-style:dashed;outline:0}
 .game.soon .go{font-size:.85rem;border:1px solid rgba(179,146,86,.6);padding:.2em .55em}
+.game.live{background:var(--gold);color:var(--navy-deep);border-color:var(--gold);margin-bottom:6px}
+.game.live p{color:rgba(11,23,47,.8)}
+.game.live .no{color:var(--navy-deep);border-color:rgba(11,23,47,.4)}
+.game.live .go{color:var(--navy-deep);font-weight:700}
+.sec{margin:22px 0 10px;font-family:var(--f-title);font-size:.95rem;color:var(--gold-soft);letter-spacing:.1em;border-bottom:1px solid rgba(179,146,86,.5);padding-bottom:6px}
 .foot{margin-top:30px;text-align:center;font-size:.9rem;color:rgba(251,250,247,.6)}
 .foot a{color:var(--gold-soft)}
 </style>
@@ -67,6 +73,13 @@ body{background:var(--navy);color:var(--white);font-family:var(--f-body);word-br
     <div class="rule" aria-hidden="true"></div>
     <p>하고 싶은 게임을 골라 주세요.</p>
   </section>
+
+  <a class="game live" href="https://kongsu02-hue.github.io/mju2026/match/">
+    <span class="no">★</span>
+    <span><h2>다 함께 게임 대회</h2><p>진행자가 시작하면 모두 동시에 3분 대결 · 끝나면 순위 발표</p></span>
+    <span class="go">참가 ›</span>
+  </a>
+  <p class="sec">혼자 연습하기</p>
 
   <ul class="list">
     <li>
@@ -92,7 +105,7 @@ body{background:var(--navy);color:var(--white);font-family:var(--f-body);word-br
     </li>
   </ul>
 
-  <p class="foot">행운권 추첨은 <a href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨 페이지</a>에서 진행합니다.</p>
+  <p class="foot">대회 진행자는 <a href="https://kongsu02-hue.github.io/mju2026/match/host/">진행자 화면</a>을 여세요.<br>행운권 추첨은 <a href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨 페이지</a>에서 진행합니다.</p>
 </div>
 <script>
 // 드론 게임이 올라오면 자동으로 버튼이 켜집니다.

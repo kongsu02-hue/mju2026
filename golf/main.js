@@ -36,6 +36,7 @@ const DEFAULT_PLAYERS = [
 const MARK_COLORS = ['#b39256', '#c0392b', '#2e6fb5', '#e3e1da', '#7a4fa3', '#1f8a70'];
 
 const names = DEFAULT_PLAYERS.map(p => p.name);
+const MATCH = window.Match && window.Match.active ? window.Match : null;
 let meName = '';
 try { meName = localStorage.getItem('golf-me') || ''; } catch (e) {}
 const PLAYERS = DEFAULT_PLAYERS.map((p, i) => ({ ...p, id: i, get name() { return names[i]; } }));
@@ -927,7 +928,7 @@ function beginTurn() {
   GF = golfers[p.id]; GF.root.visible = true;
   const n = S.turn + 1;
   $('pName').textContent = meName || p.name;
-  $('pMeta').textContent = `${meName ? p.name : p.type} · ${n}/${S.shots}샷`;
+  $('pMeta').textContent = MATCH ? `${p.name} · ${n}번째 샷` : `${meName ? p.name : p.type} · ${n}/${S.shots}샷`;
   $('banner').hidden = true; $('shotData').hidden = true; pinLine.visible = false;
   tracerGeo.setDrawRange(0, 0);
   $('setup').hidden = false; $('timing').hidden = true; $('after').hidden = true;
@@ -1119,6 +1120,7 @@ function ballAt(sim, t, out) {
 
 function fmtDist(d) { return d.toFixed(1); }
 function finishShot() {
+  if (S.phase === 'matchend') return; // 대회 시간이 끝난 뒤 멈춘 공은 기록하지 않음
   const p = curPlayer(), sim = shot.sim, R = sim.restP;
   const surf = sim.status === 'water' ? 'water' : surfaceAt(R.x, R.z);
   let rec;
@@ -1370,5 +1372,46 @@ window.addEventListener('resize', resize);
 resize();
 setHole('long');
 idleView();
+
+/* ------------------------------------------------------------------ 다 함께 게임 대회 (?live=long|near|putt) */
+function startMatchRound(info) {
+  clearRound();
+  meName = info.name || meName;
+  S.shots = 9999; S.order = []; for (let k = 0; k < S.shots; k++) S.order.push(S.pick);
+  S.turn = 0; S.results = {}; S.results[S.pick] = [];
+  // 같은 대회 참가자는 같은 퍼트 거리·경사·바람으로 겨룸
+  const r = rng(MATCH.seed(info.seed + S.mode)), orig = Math.random;
+  Math.random = r;
+  try { if (S.mode === 'putt') newPutt(); newWind(); } finally { Math.random = orig; }
+  windUI();
+  show(null);
+  $('info').hidden = false; $('panel').hidden = false;
+  S.club = 0; S.aim = 0; S.swing = 0;
+  $('modeName').textContent = MODE[S.mode].name;
+  beginTurn();
+}
+function endMatchRound() {
+  const best = bestOf(S.pick), p = PLAYERS[S.pick];
+  const n = (S.results[S.pick] || []).length;
+  S.phase = 'matchend';
+  $('panel').hidden = true; $('banner').hidden = true; $('shotData').hidden = true;
+  if (!best) return { k: null, txt: '기록 없음', sub: `${p.name} · ${n}샷` };
+  let k;
+  if (S.mode === 'long') k = best.v;
+  else k = (best.onGreen ? 10000 : 0) + (1000 - best.v);
+  const sub = `${p.name} · ${n}샷 중 최고` + (S.mode === 'near' && !best.onGreen ? ' · 그린 밖' : '');
+  return { k, txt: fmtRec(S.mode, best), sub };
+}
+if (MATCH && ['long', 'near', 'putt'].includes(MATCH.game)) {
+  setHole(MATCH.game);
+  buildPlayers();
+  show(null);
+  MATCH.init({
+    extra: $('players'), extraLabel: '내가 칠 선수',
+    extraValue: () => PLAYERS[S.pick].name,
+    onStart: startMatchRound,
+    onEnd: endMatchRound,
+  });
+}
 requestAnimationFrame((t) => { last = t; $('loading').classList.add('hide'); frame(t); });
 window.__golf = { S, simulate, CLUBS, PLAYERS, expectedCarry, surfaceAt };

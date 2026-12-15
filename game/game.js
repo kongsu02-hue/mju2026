@@ -187,15 +187,39 @@ function pause(){
   else if(state==='pause'){ state='play'; overlay.classList.remove('show'); pauseBtn.textContent='일시정지'; last=0; }
 }
 function gameOver(){
+  if(MATCH && state==='play'){ // 대회: 판이 차면 새 판으로 이어 가고 점수는 그대로
+    grid=newGrid(); flashRows=null; piece=makePiece(nextType); nextType=draw7(); dropAcc=0; lockAcc=0; lockMoves=0;
+    drawNext(); render(); toast('판이 가득 차 새 판으로 이어 갑니다 · 점수 유지'); return;
+  }
   state='over'; piece=null; render();
   showOv('끝났습니다','<b>'+score+'</b>점 · '+lines+'줄<br>'+(score>0&&score>=best?'내 최고 기록입니다!':'내 최고 기록 '+best+'점'),false,'다시 하기');
 }
 function showOv(title,html,how,btn){
   ovTitle.textContent=title; ovText.innerHTML=html; ovHow.style.display=how?'':'none'; startBtn.textContent=btn; overlay.classList.add('show');
 }
-startBtn.addEventListener('click',function(){ if(state==='pause') pause(); else start(); });
-pauseBtn.addEventListener('click',function(){ if(state==='play'||state==='pause') pause(); });
-document.addEventListener('visibilitychange',function(){ if(document.hidden&&state==='play') pause(); });
+startBtn.addEventListener('click',function(){ if(MATCH) return; if(state==='pause') pause(); else start(); });
+pauseBtn.addEventListener('click',function(){ if(MATCH) return; if(state==='play'||state==='pause') pause(); });
+document.addEventListener('visibilitychange',function(){ if(!MATCH&&document.hidden&&state==='play') pause(); });
+
+/* ---------- 다 함께 게임 대회 (?live=block) ---------- */
+var MATCH = !!(window.Match && window.Match.active);
+var toastEl=null, toastT=0;
+function toast(t){
+  if(!toastEl){ toastEl=document.createElement('div'); toastEl.className='toast'; well.appendChild(toastEl); }
+  toastEl.textContent=t; toastEl.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ toastEl.classList.remove('show'); },1800);
+}
+if(MATCH){
+  overlay.classList.remove('show'); pauseBtn.hidden=true;
+  Match.init({
+    onStart:function(){ start(); },
+    onEnd:function(){
+      var sc=score, ln=lines; state='over'; piece=null; hold=null; render();
+      showOv('끝','<b>'+sc+'</b>점 · '+ln+'줄',false,'');
+      startBtn.hidden=true;
+      return {k:sc, txt:sc+'점', sub:ln+'줄 · '+level+'단계'};
+    }
+  });
+}
 
 /* ---------- buttons with hold-to-repeat ---------- */
 var hold=null; // {act, t, rep}
@@ -249,11 +273,12 @@ well.addEventListener('pointerup',endG); well.addEventListener('pointercancel',f
 /* ---------- keyboard ---------- */
 var KEYMAP={ArrowLeft:'left',ArrowRight:'right',ArrowDown:'down',ArrowUp:'rotate',' ':'drop',x:'rotate',X:'rotate'};
 document.addEventListener('keydown',function(e){
-  if(e.key==='p'||e.key==='P'||e.key==='Escape'){ pause(); e.preventDefault(); return; }
+  if(MATCH&&state!=='play') return;
+  if(e.key==='p'||e.key==='P'||e.key==='Escape'){ if(!MATCH) pause(); e.preventDefault(); return; }
   if(e.key==='Enter'&&(state==='ready'||state==='over')){ start(); e.preventDefault(); return; }
   var a=KEYMAP[e.key]; if(!a) return;
   e.preventDefault();
-  if(state==='ready'||state==='over'){ if(a==='drop') start(); return; }
+  if(state==='ready'||state==='over'){ if(a==='drop'&&!MATCH) start(); return; }
   act(a);
 });
 

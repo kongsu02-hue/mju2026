@@ -71,3 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 @media (min-width:700px){ .side{width:110px} .keys{font-size:.8rem} }
 @media (max-height:620px){ .stats b{font-size:1.3rem} .pad button{min-height:50px} .pad .wide{min-height:42px} }
+
+/* 대회: 판이 가득 찼을 때 알림 */
+.toast{position:absolute;left:50%;top:38%;transform:translateX(-50%);background:#0b172f;border:1px solid #b39256;color:#fbfaf7;padding:.6em 1em;font-size:.95rem;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+.toast.show{opacity:1}

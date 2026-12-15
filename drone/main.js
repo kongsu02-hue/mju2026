@@ -7,6 +7,7 @@ const DEG = Math.PI / 180;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rand = (a, b) => a + Math.random() * (b - a);
 const GAME_TIME = 60;
+const MATCH = window.Match && window.Match.active ? window.Match : null;
 const FIELD_R = 95;
 
 /* ------------------------------------------------------------------ 기종 */
@@ -568,7 +569,7 @@ let hudCache = '';
 function updateHud() {
   const tt = Math.ceil(tLeft), h = `${tt}|${score}|${combo}|${Math.round(drone.pos.y)}`;
   if (h === hudCache) return; hudCache = h;
-  $('hTime').textContent = tt; $('hTime').classList.toggle('warn', tLeft <= 10);
+  $('hTime').textContent = MATCH ? `${Math.floor(tt / 60)}:${String(tt % 60).padStart(2, '0')}` : tt; $('hTime').classList.toggle('warn', tLeft <= (MATCH ? 20 : 10));
   $('hScore').textContent = score;
   $('hCombo').textContent = (clock - lastHit < 2 && combo > 1) ? combo : '-';
   $('hAlt').textContent = Math.round(Math.max(0, drone.pos.y - 0.3)) + 'm';
@@ -592,8 +593,8 @@ function step(dt) {
   }
 
   if (flying) {
-    tLeft -= dt;
-    if (tLeft <= 0) { tLeft = 0; finish(); }
+    if (MATCH) tLeft = MATCH.remaining() / 1000; // 대회: 진행자 시계에 맞춰 끝남
+    else { tLeft -= dt; if (tLeft <= 0) { tLeft = 0; finish(); } }
   }
 
   // 비행
@@ -708,4 +709,28 @@ addEventListener('resize', resize);
 resize();
 setDrone(pick);
 fillTargets();
+
+/* ------------------------------------------------------------------ 다 함께 게임 대회 (?live=drone) */
+if (MATCH) {
+  renderDrones(); show(null);
+  MATCH.init({
+    extra: $('drones'), extraLabel: '내 드론',
+    extraValue: () => DRONES[pick].name,
+    onStart: (info) => {
+      pilot = info.name || pilot;
+      setDrone(pick); resetDrone();
+      clearTargets(); fillTargets();
+      score = 0; combo = 0; lastHit = -9; fired = 0; hits = 0; fireCd = 0;
+      tLeft = MATCH.remaining() / 1000;
+      drone.pos.y = 2.5;
+      show(null); playUI(true); $('quitBtn').hidden = true; $('count').hidden = true; updateHud();
+      state = 'play';
+    },
+    onEnd: () => {
+      state = 'end'; playUI(false); input.sx = input.sy = 0;
+      for (const s of shots) scene.remove(s.obj); shots.length = 0;
+      return { k: score, txt: `${score}점`, sub: `${drone.def.name} · 명중 ${hits}회` };
+    },
+  });
+}
 requestAnimationFrame(t => { last = t; requestAnimationFrame(frame); $('loading').classList.add('hide'); });

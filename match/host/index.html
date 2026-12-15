@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261215221330">
+<meta name="robots" content="noindex">
+<title>게임 대회 진행 · 2026 총동문회 송년의 밤</title>
+<script>
+(function(){
+  var BUILD="20261215221330";
+  try{ var q0=new URLSearchParams(location.search); if(q0.has('v')){ q0.delete('v'); var r0=q0.toString(); history.replaceState(null,'',location.pathname+(r0?'?'+r0:'')+location.hash); } }catch(e){}
+  try{
+    fetch('../../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        var q1=new URLSearchParams(location.search); q1.set('v',j.build); location.replace(location.pathname+'?'+q1.toString()+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../host.css?v=20261215221330">
+</head>
+<body>
+<div class="lock" id="lock">
+  <form id="lockForm" autocomplete="off">
+    <h2>게임 대회 진행 화면</h2>
+    <p>게임을 열고 시작 버튼을 누르는 진행자 화면입니다.<br>비밀번호를 입력하세요</p>
+    <input type="password" id="pin" inputmode="numeric" aria-label="비밀번호" autofocus>
+    <button type="submit">들어가기</button>
+    <div class="err" id="lockErr" aria-live="polite"></div>
+  </form>
+</div>
+<div class="frame" aria-hidden="true"></div>
+<div class="bar">
+  <div class="live" id="live"><i></i><span id="liveText">연결 중…</span></div>
+  <div class="tools">
+    <button type="button" id="soundBtn">소리 켜짐</button>
+    <button type="button" id="fsBtn">전체 화면</button>
+  </div>
+</div>
+
+<header>
+  <div class="org">명지대학원 보안·안보학과 총동문회 · 2026 송년의 밤</div>
+  <h1 id="title">다 함께 게임 대회</h1>
+  <div class="rule" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="view" id="vSetup">
+    <p class="lead">이번에 겨룰 게임을 고르세요</p>
+    <div class="games" id="games"></div>
+    <button type="button" class="go" id="openBtn" disabled>참가 받기 시작</button>
+    <p class="hint">참가 받기를 시작하면 참석자 휴대폰에 이름 입력 화면이 뜹니다. 경기 시간은 3분입니다.</p>
+  </section>
+
+  <section class="view" id="vLobby" hidden>
+    <div class="lobby">
+      <div class="qrbox">
+        <img src="../qr.svg" alt="참가 화면 QR 코드" width="35" height="35">
+        <p>휴대폰 카메라로 찍으세요</p>
+        <b>kongsu02-hue.github.io/mju2026/match</b>
+      </div>
+      <div class="who">
+        <div class="cnt"><span>참가자</span><b id="joinCount">0</b><span>명</span></div>
+        <ul class="names" id="names"></ul>
+      </div>
+    </div>
+    <button type="button" class="go" id="startBtn">동시에 시작</button>
+    <div class="row"><button type="button" class="ghost" id="cancelBtn">이 게임 취소</button></div>
+  </section>
+
+  <section class="view" id="vPlay" hidden>
+    <p class="lead" id="playLead">경기 중</p>
+    <div class="clock" id="clock">3:00</div>
+    <p class="sub" id="playSub"></p>
+    <div class="row"><button type="button" class="ghost" id="stopBtn">경기 중단</button></div>
+  </section>
+
+  <section class="view" id="vDone" hidden>
+    <p class="lead" id="doneLead">최종 순위</p>
+    <ol class="podium" id="podium"></ol>
+    <ol class="rank" id="rank"></ol>
+    <div class="row">
+      <button type="button" class="ghost" id="againBtn">같은 게임 한 판 더</button>
+      <button type="button" class="go small" id="otherBtn">다른 게임 고르기</button>
+    </div>
+  </section>
+</main>
+<script src="../match.js?v=20261215221330"></script>
+<script src="../host.js?v=20261215221330"></script>
+</body>
+</html>
