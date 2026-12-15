@@ -8,7 +8,7 @@
   var RELAY = qs.get('relay') || 'https://ntfy.sh';
   var TOPIC = 'mju2026-lucky-3iLbgWbp19jiFa';
   var PUB = {kty:'EC',crv:'P-256',x:'3jefeCEjbUNLVvSL0sGbUrub34FehVTEgeKm-Su53q0',y:'OMSlxyXg7ZkssVBFd-18BwxpESjfix7Zh7iADeKBWyA',ext:true};
-  var ENC = {salt:'dYeNKtgpPC4rRDRQ2RbODA==',iv:'uR/mUCibq0aZpLjp',ct:'rC1w7V/x1ET7pQn1dd5VnPz+ZA7vANyFkwixbnGEPOJXY+yeKc1+s+BWONTn1eAakwWQe0faTmTg9osv1EzIdtqtj8ojBXE48+Ga3W7EaIFdYeK+0cr5tn4l6OPcwnX8uHP0fkVlxhMyBLEGe8/cNsQ1M2+NNdK3i3/MhkmeI6IUEQeQ7FAXlneCSPY2GaVWiDBH/gBkdw+v1fU/ARO+aOj6WrhyTD4Ef2kUqiEQVoNmHMHrVjX6Xm6urfhXkiMyPTa4Uopp+3OF5Ui79Fl0ZEk4GOANE9G7csRoXBo1'};
+  var ENC = {salt:'xPzYQhAinJMDLreFBdxrpg==',iv:'ASChKBnZ7SVc6DxU',ct:'KgiHkJA5mWtTL3eebdDWo6pecIAwtgCiWNQeroJ99Wq/wSSnM6Qg65CEP1FDDFnfaCRWbKwIUbGfOCrKbqmESobxelZAdZBxn7NxGkckNjO8Qd1ALHa4GYtNkF3tnYngN6Ow9O2WvcbzsieK2DPF0k5qpFraPEB4t9jkZ9qrVKvKmKS3OtVFMGlljBac06pUd20vcsouioMBepREScEQ7X9e8pL1cwHkV80bDHmydBlkEmwpRXxaMEZH7AS4VCS7nt6GEFIr3D/rSPfs+aZ9/aip3lm9cQsD/2HG5hg5'};
 
   var $ = function(id){ return document.getElementById(id); };
   var subtle = window.crypto && crypto.subtle;
