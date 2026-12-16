@@ -91,7 +91,7 @@
   }
 
   /* ---------------- shared state (rebuilt identically on every screen from the relay's message order) ---------------- */
-  var MAXN = 30;            // 행운권은 1~30번 고정
+  var MAXN = 20;            // 행운권은 1~20번 고정
   var cfg = {from:1,to:MAXN,exclude:'',prize:'',noRepeat:true,dur:5};
   var winners = [];          // [{n,p}]
   var lastStart = {time:0,dur:0};   // relay (server) time of the last accepted draw
