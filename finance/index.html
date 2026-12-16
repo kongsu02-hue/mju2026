@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261216101146">
+<script>
+(function(){
+  var BUILD="20261216101146";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>3개년 재정 결산 · 2026 행사 자료집</title>
+<meta name="description" content="명지대학원 보안·안보학과 총동문회 3개년 재정 결산(2024~2026)">
+<style>
+:root{--wall:#10203f;--wall-deep:#0b172f;--brass:#b39256;--brass-soft:#d6c095;--ivory:#f3eee2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wall-deep);color:var(--ivory);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 64px}
+.back{display:inline-block;color:var(--brass-soft);text-decoration:none;font-size:.95rem;border-bottom:1px solid rgba(179,146,86,.5);margin-bottom:22px}
+.kicker{color:var(--brass);font-size:.95rem;letter-spacing:.08em;margin:0}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:4px 0 6px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--brass-soft);margin:0 0 22px;font-size:1rem}
+hr{border:0;border-top:1px solid var(--brass);margin:0 0 22px;opacity:.7}
+figure{margin:0;border:1px solid var(--brass);padding:6px;background:var(--wall)}
+figure img{display:block;width:100%;height:auto}
+.hint{color:var(--brass-soft);font-size:.92rem;margin:12px 0 22px;text-align:center}
+.dl{display:flex;gap:10px;flex-wrap:wrap}
+.dl a{flex:1;min-width:150px;text-align:center;padding:14px 8px;border:1px solid var(--brass);color:var(--ivory);text-decoration:none;font-size:1rem}
+.dl a.main{background:var(--brass);color:var(--wall-deep);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← 행사 자료집으로</a>
+  <p class="kicker">2026 정기 총회 · 행사 자료집</p>
+  <h1>3개년 재정 결산</h1>
+  <p class="sub">2024 ~ 2026<br>총 수입 4,221만 원 · 차기 이월 잔액 741만 원</p>
+  <hr>
+  <a href="finance-3y.jpg?v=20261216101146" target="_blank" rel="noopener">
+    <figure><img src="finance-3y-web.jpg?v=20261216101146" alt="명지대학교 보안안보학과 동문회 3개년 재정 결산(2024~2026). 3개년 총 수입 4,221만 원, 최종 누적 잔액 741만 원. 2024년 수입 3,637,695원 지출 1,451,000원 잔액 2,186,695원. 2025년 수입 32,057,290원 지출 28,932,300원 누적 잔액 5,311,685원. 2026년(현재) 수입 6,520,452원 지출 4,412,650원 누적 잔액 7,419,487원." width="1600" height="900"></figure>
+  </a>
+  <p class="hint">그림을 누르면 원본 크기로 열려 확대해 볼 수 있습니다.</p>
+  <div class="dl">
+    <a class="main" href="finance-3y.jpg?v=20261216101146" download="3개년_재정결산_2024-2026.jpg">이미지 내려받기</a>
+    <a href="../plan2027/">2027 사업 계획(안) 보기</a>
+  </div>
+</div>
+</body>
+</html>
