@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261217062039">
+<meta name="build" content="20261218084145">
 <script>
 /* Always show the latest page at the clean address: compare with version.json (fetched past caches);
    if this copy is stale, reload once via ?v=… and then tidy the address bar back to /mju2026/. */
 (function(){
-  var BUILD="20261217062039";
+  var BUILD="20261218084145";
   try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
   try{
     fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -29,429 +29,394 @@
 <meta property="og:image" content="https://kongsu02-hue.github.io/mju2026/images/og_alumni_2026-12-16.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Cormorant+SC:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* Concept: a grand hotel lobby, walked through top to bottom.
-   Navy lacquered walls, honed marble floors, walnut panelling, matte brass inlay and arched doorways.
-   Everything is symmetrical about the centre line; labels read like engraved brass wayfinding plaques. */
 :root{
-  --wall:#10203f;        /* navy lacquer */
-  --wall-deep:#0b172f;
-  --brass:#b39256;       /* matte brass, never a gradient */
-  --brass-soft:#d6c095;
-  --stone:#eeeae2;       /* honed marble */
-  --stone-vein:#d8d1c3;
-  --walnut:#2b211b;      /* walnut panelling */
-  --walnut-line:#3a2d24;
-  --ink:#1b2335;
-  --ink-soft:#5d6577;
-  --white:#fbfaf7;
-  --f-sc:"Cormorant SC","Cormorant Garamond",serif;
-  --f-num:"Cormorant Garamond","Times New Roman",serif;
-  --f-title:"Noto Serif KR","Nanum Myeongjo",serif;
-  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  color-scheme:light;
+  --navy:#0f2d5c; --navy-d:#0a2148; --blue:#1d4f9c; --blue-l:#eaf0f8;
+  --ink:#1e2124; --sub:#464c53; --mute:#6d7882; --line:#d6dae0; --line-l:#e6e8ea; --bg:#f4f5f7;
+  --w:1200px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
-img,video{display:block;max-width:100%;height:auto}
-.in{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.c{text-align:center}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;font-size:17px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.in{max-width:var(--w);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:100}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
 
-/* materials */
-.wall{background:var(--wall);color:var(--white)}
-.marble{background-color:var(--stone);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600'%3E%3Cg fill='none' stroke='%23d3cbbb' stroke-linecap='round'%3E%3Cpath d='M-20 120 C 140 90 220 170 380 130 S 640 60 920 140' stroke-width='1.1' opacity='.55'/%3E%3Cpath d='M-20 360 C 120 330 260 420 430 380 S 700 300 920 350' stroke-width='.8' opacity='.45'/%3E%3Cpath d='M260 600 C 300 500 250 430 330 360' stroke-width='.7' opacity='.4'/%3E%3Cpath d='M620 0 C 590 90 660 150 610 240' stroke-width='.6' opacity='.35'/%3E%3Cpath d='M-20 520 C 200 500 330 560 560 520 S 800 480 920 500' stroke-width='.6' opacity='.35'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:900px 600px}
-.walnut{background-color:var(--walnut);color:var(--white);
-  background-image:repeating-linear-gradient(90deg,transparent 0 118px,var(--walnut-line) 118px 120px)}
+/* utility bar */
+.util{background:var(--bg);border-bottom:1px solid var(--line-l);font-size:14px;color:var(--sub)}
+.util .in{display:flex;justify-content:space-between;align-items:center;height:38px}
+.util ul{display:flex;gap:0;margin:0;padding:0;list-style:none}
+.util li+li:before{content:"";display:inline-block;width:1px;height:11px;background:var(--line);margin:0 12px;vertical-align:-1px}
+.util a:hover{text-decoration:underline}
 
-/* brass inlay: a double hairline */
-.inlay{height:5px;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);max-width:220px;margin:0 auto}
-.plaque{display:inline-block;font-family:var(--f-sc);font-weight:600;letter-spacing:.24em;font-size:.82rem;color:var(--brass);
-  padding:.25rem .9rem;border:1px solid var(--brass);line-height:1.5}
-.wall .plaque,.walnut .plaque{color:var(--brass-soft);border-color:var(--brass)}
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand img{width:50px;height:50px}
+.brand span{display:flex;flex-direction:column;line-height:1.25}
+.brand small{font-size:13px;color:var(--mute);font-weight:500}
+.brand b{font-size:20px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.gnb{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.gnb a{display:block;padding:10px 16px;font-size:17px;font-weight:700;color:var(--ink);border-bottom:3px solid transparent}
+.gnb a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer;padding:0}
+.menu-btn i{display:block;width:20px;height:2px;background:var(--ink);margin:4px auto}
+.mnav{display:none;border-top:1px solid var(--line);background:#fff}
+.mnav.open{display:block}
+.mnav a{display:block;padding:14px 20px;border-bottom:1px solid var(--line-l);font-weight:600}
 
-/* section heading like a lobby directory sign */
-.sign{display:grid;justify-items:center;gap:.55rem;margin-bottom:2rem;text-align:center}
-.sign h2{font-family:var(--f-title);font-weight:700;font-size:clamp(1.45rem,5.4vw,1.9rem);margin:0;letter-spacing:.02em;text-wrap:balance}
-.sign .en{font-family:var(--f-sc);letter-spacing:.3em;font-size:.8rem;color:var(--brass);font-weight:600}
-.sign::after{content:"";width:56px;height:5px;border-top:1px solid var(--brass);border-bottom:1px solid var(--brass)}
-.wall .sign h2,.walnut .sign h2{color:var(--white)}
-section{padding-block:4rem;scroll-margin-top:60px}
+/* visual */
+.visual{background:var(--navy);color:#fff}
+.visual .in{display:grid;grid-template-columns:1fr 1.15fr;min-height:400px;padding:0}
+.visual .txt{padding:56px 40px 48px 20px;display:flex;flex-direction:column;justify-content:center}
+.visual .eyebrow{font-size:15px;font-weight:600;color:#c9d6ea;margin:0 0 10px}
+.visual h1{margin:0;font-size:40px;line-height:1.3;font-weight:800;letter-spacing:-.03em}
+.visual .lead{margin:18px 0 28px;font-size:18px;color:#dfe6f1}
+.visual .ph{position:relative;background:#0a2148}
+.visual .ph img{width:100%;height:100%!important;object-fit:cover}
+.visual .ph span{position:absolute;right:0;bottom:0;background:rgba(10,33,72,.85);font-size:13px;padding:6px 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 22px;border-radius:6px;font-weight:700;font-size:16px;border:1px solid var(--navy);color:var(--navy);background:#fff;cursor:pointer}
+.b:hover{background:var(--blue-l)}
+.b.pri{background:var(--navy);color:#fff}
+.b.pri:hover{background:var(--navy-d)}
+.visual .b{border-color:#fff}
+.visual .b.pri{background:#fff;color:var(--navy)}
+.visual .b.line{background:transparent;color:#fff}
+.visual .b.line:hover{background:rgba(255,255,255,.1)}
 
-/* arches */
-.arch{border-radius:999px 999px 0 0;overflow:hidden}
-.arch-frame{border:1px solid var(--brass);border-radius:999px 999px 0 0;padding:10px 10px 0}
+/* quick links */
+.quick{border-bottom:1px solid var(--line);background:#fff}
+.quick ul{display:grid;grid-template-columns:repeat(6,1fr);margin:0;padding:0;list-style:none}
+.quick li+li{border-left:1px solid var(--line-l)}
+.quick a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 8px;font-weight:600;font-size:16px;text-align:center}
+.quick a:hover{background:var(--bg);color:var(--blue)}
+.quick svg{width:40px;height:40px;stroke:var(--navy);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-/* HERO — the entrance */
-.hero{padding-top:1.4rem;padding-bottom:2.6rem;text-align:center}
-.hero .crest{display:flex;align-items:center;justify-content:center;gap:.7rem;font-size:.85rem;color:#c6ccd9;letter-spacing:.04em}
-.hero .crest img{width:34px;height:34px;border-radius:50%}
-.door{max-width:520px;margin:2rem auto 0;border:1px solid var(--brass);border-bottom:0;border-radius:999px 999px 0 0;padding:14px 14px 0}
-.door-in{border:1px solid rgba(179,146,86,.55);border-bottom:0;border-radius:999px 999px 0 0;padding:clamp(1.6rem,7vw,2.6rem) 1.2rem 2.6rem;overflow:hidden;display:grid;justify-items:center;gap:1.1rem}
-.door img.logo{width:88px;height:88px;border-radius:50%;outline:1px solid var(--brass);outline-offset:6px}
-.hero .plaque{margin-top:.4rem}
-h1{font-family:var(--f-title);font-weight:900;font-size:clamp(2rem,8.6vw,3rem);line-height:1.25;margin:0;text-wrap:balance}
-.date{display:grid;justify-items:center;gap:.1rem}
-.date b{font-family:var(--f-num);font-weight:500;font-size:clamp(3.6rem,17vw,5.4rem);line-height:1;color:var(--brass-soft);letter-spacing:.02em;font-variant-numeric:lining-nums}
-.date span{font-family:var(--f-sc);letter-spacing:.28em;font-size:.95rem;color:var(--brass-soft)}
-.hero .place{margin:0;color:#c6ccd9}
-.cta{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.3rem;font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;border-radius:0;border:1px solid var(--brass);background:transparent;color:var(--brass-soft);letter-spacing:.04em}
-.btn.solid{background:var(--brass);color:var(--wall-deep)}
-.btn.rsvp-btn{min-height:58px;font-size:1.08rem}
-.sponsor-btn{display:flex;align-items:center;gap:.9rem;padding:.6rem .9rem .6rem .6rem;border:1px solid var(--brass);background:var(--brass);color:var(--wall-deep);text-decoration:none;text-align:left}
-.sponsor-btn img{width:46px;height:auto;display:block;border:1px solid var(--wall-deep)}
-.sponsor-btn span{display:flex;flex-direction:column;line-height:1.3}
-.sponsor-btn em{font-style:normal;font-size:.8rem;letter-spacing:.1em;font-weight:700}
-.sponsor-btn b{font-size:1.12rem}
-.sponsor-btn small{font-size:.86rem;font-weight:500}
-.support-wrap{display:flex;justify-content:center}
-.support-wrap .sponsor-btn{width:min(360px,100%);padding:.8rem 1.1rem .8rem .8rem}
-.support-wrap .sponsor-btn img{width:64px}
-.sponsor-btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.marble .btn{color:var(--wall);border-color:var(--wall)}
-.marble .btn.solid{background:var(--wall);color:var(--white)}
+/* sections */
+.sec{padding:72px 0}
+.sec.gray{background:var(--bg)}
+.tit{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.tit h2{margin:0;font-size:28px;font-weight:800;letter-spacing:-.03em}
+.tit p{margin:0;color:var(--mute);font-size:15px}
+h3{font-size:20px;margin:0 0 14px;font-weight:700;letter-spacing:-.02em}
+h3.bar{padding-left:12px;border-left:4px solid var(--navy);line-height:1.2;margin-top:44px}
 
-/* reception photo */
-.welcome figure{margin:0 auto;max-width:640px}
-.welcome .arch-frame img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
-figcaption{font-size:.84rem;color:var(--ink-soft);text-align:center;margin-top:.8rem}
-.welcome p.lead{max-width:30em;margin:2rem auto 0;text-align:center;font-family:var(--f-title);font-size:1.08rem;line-height:1.9;color:var(--ink)}
+/* news */
+.news{display:grid;grid-template-columns:1.6fr 1fr;gap:32px}
+.board{border-top:2px solid var(--navy);margin:0;padding:0;list-style:none}
+.board li{border-bottom:1px solid var(--line)}
+.board a{display:flex;align-items:center;gap:14px;padding:16px 8px}
+.board a:hover .t{text-decoration:underline;color:var(--blue)}
+.tag{flex-shrink:0;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--blue-l);color:var(--blue)}
+.tag.g{background:#eef2ee;color:#2f6b3c}
+.board .t{flex:1;font-weight:600}
+.board time{flex-shrink:0;color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.box{border:1px solid var(--line);border-radius:8px;background:#fff;padding:24px}
+.box h4{margin:0 0 6px;font-size:18px}
+.box p{margin:0 0 14px;color:var(--sub);font-size:15px}
+.code{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line-l);border-radius:6px;padding:10px 12px;margin-bottom:12px;font-size:15px}
+.code b{font-size:18px;letter-spacing:.06em;color:var(--navy)}
+.code button{margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:4px;cursor:pointer;font-weight:600}
+.status{min-height:1.4em;margin:8px 0 0!important;font-size:14px!important;color:var(--blue)!important}
+.box .b{width:100%}
 
-/* reception card: event facts */
-.card{background:var(--white);border:1px solid var(--stone-vein);max-width:640px;margin:0 auto;padding:.4rem 1.4rem;outline:1px solid var(--brass);outline-offset:-8px}
-.facts{margin:0;padding:1rem 0}
-.facts div{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:.85rem .2rem;border-bottom:1px solid var(--stone-vein)}
-.facts div:last-child{border-bottom:0}
-.facts dt{font-family:var(--f-title);font-weight:700;color:var(--wall)}
-.facts dd{margin:0;min-width:0}
-.facts small{display:block;color:var(--ink-soft);font-size:.88rem}
-.facts a{color:var(--wall);text-decoration-color:var(--brass);text-underline-offset:3px}
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--wall);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px;cursor:pointer}
+/* about */
+.purpose{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.purpose li{border:1px solid var(--line);border-radius:8px;padding:24px;background:#fff}
+.purpose b{display:block;font-size:14px;color:var(--blue);margin-bottom:6px}
+.purpose span{font-size:19px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;border-top:2px solid var(--navy);font-size:16px;background:#fff}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:14px 16px;text-align:left;vertical-align:top}
+.tbl th{background:var(--bg);font-weight:700;width:200px;white-space:nowrap}
+.tbl td small{display:block;color:var(--mute);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 340px;gap:32px;align-items:start}
+.flag{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.flag figcaption{padding:10px 14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line-l)}
 
-/* directory board: programme */
-.board{max-width:680px;margin:0 auto;background:var(--wall);border:1px solid var(--brass);outline:1px solid var(--brass);outline-offset:6px;padding:1rem 1.4rem}
-.board ol{list-style:none;margin:0;padding:0}
-.board li{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(179,146,86,.35)}
-.board li:last-child{border-bottom:0}
-.board time{font-family:var(--f-num);font-weight:600;font-size:1.15rem;color:var(--brass-soft);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-.board strong{display:block;font-family:var(--f-title);font-weight:700;font-size:1.05rem}
-.board span,.board ul{color:#c6ccd9;font-size:.93rem}
-.board ul{margin:.2rem 0 0;padding-left:1rem}
+/* org chart */
+.chart{background:#fff;border:1px solid var(--line);border-radius:8px;padding:36px 24px}
+.chart .head{width:260px;margin:0 auto;text-align:center;background:var(--navy);color:#fff;border-radius:6px;padding:14px}
+.chart .head b{display:block;font-size:19px}
+.chart .head span{font-size:14px;color:#d3dcea}
+.chart .stem{width:1px;height:28px;background:var(--mute);margin:0 auto}
+.chart ul{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0;padding:28px 0 0;list-style:none;position:relative;border-top:1px solid var(--mute)}
+.chart li{position:relative;border:1px solid var(--navy);border-radius:6px;padding:14px;text-align:center}
+.chart li:before{content:"";position:absolute;left:50%;top:-29px;width:1px;height:28px;background:var(--mute)}
+.chart li b{display:block;font-size:17px;color:var(--navy)}
+.chart li span{font-size:14px;color:var(--sub)}
+.chart .note{margin:22px 0 0;text-align:center;color:var(--mute);font-size:15px}
 
-/* screening room: video */
-.film{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:2.2rem;align-items:center;max-width:720px;margin:0 auto}
-.film .arch-frame{background:transparent}
-.film video{width:100%;aspect-ratio:9/16;object-fit:cover;background:var(--wall-deep);border-radius:999px 999px 0 0}
-.film p{margin:0 0 1rem}
-.links{margin:0 0 1.1rem}
-.links div{padding:.6rem 0;border-bottom:1px solid var(--stone-vein)}
-.links dt{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--ink-soft)}
-.links dd{margin:0;word-break:break-all;font-size:.9rem}
-.links a{color:var(--wall);text-decoration-color:var(--brass);text-underline-offset:3px}
-.film .cta{justify-content:flex-start}
-.status{min-height:1.3em;margin:.6rem 0 0;font-size:.86rem;color:var(--ink-soft)}
+/* photos */
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0;padding:0;list-style:none}
+.photos.wide{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;margin:0;height:100%;display:flex;flex-direction:column}
+.card .im{aspect-ratio:4/3;background:var(--bg);overflow:hidden}
+.card .im img{width:100%;height:100%!important;object-fit:cover}
+.card figcaption{padding:14px 16px}
+.card figcaption b{display:block;font-size:16px}
+.card figcaption span{font-size:14px;color:var(--mute)}
+.lead-photo{grid-column:span 2;grid-row:span 2}
+.lead-photo .im{aspect-ratio:auto;flex:1}
 
-/* gallery: two arched alcoves */
-.night-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:720px;margin:0 auto}
-.night-grid figure{margin:0}
-.night-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--brass)}
-#night figcaption{color:#cbd2de}
-@media (max-width:560px){.night-grid{grid-template-columns:1fr 1fr}.night-grid figure:last-child{grid-column:1/-1}.night-grid figure:last-child img{aspect-ratio:4/3}}
-.alcoves{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;max-width:720px;margin:0 auto}
-.alcoves figure{margin:0}
-.alcoves img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.alcoves .golf img{object-position:50% 78%}
-.walnut figcaption{color:#cbbfa8}
+/* support */
+.sponsor{display:flex;gap:24px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:20px;background:#fff;max-width:640px}
+.sponsor img{width:96px;height:auto;border:1px solid var(--line-l);border-radius:4px}
+.sponsor b{display:block;font-size:19px}
+.sponsor span{color:var(--sub);font-size:15px}
+.sponsor .b{margin-left:auto;flex-shrink:0}
 
-/* about: navy wall with brass rules */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:0 auto 2.6rem;border-top:1px solid rgba(179,146,86,.5);border-bottom:1px solid rgba(179,146,86,.5)}
-.trio div{padding:1.2rem .6rem;text-align:center}
-.trio div+div{border-left:1px solid rgba(179,146,86,.5)}
-.trio b{display:block;font-family:var(--f-sc);color:var(--brass-soft);letter-spacing:.2em;font-size:.78rem;font-weight:600}
-.trio span{font-family:var(--f-title);font-weight:500}
-.majors{text-align:center;margin:0 auto 2.8rem}
-.majors p{margin:.5rem 0 0;font-family:var(--f-title);font-weight:700;font-size:clamp(1.1rem,4.6vw,1.35rem)}
-.majors p i{font-style:normal;color:var(--brass);padding:0 .6rem}
-.org{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(179,146,86,.45);border:1px solid rgba(179,146,86,.45)}
-.org div{background:var(--wall);padding:1rem;text-align:center}
-.org .top{grid-column:1/-1}
-.org b{display:block;font-family:var(--f-title);color:var(--brass-soft);font-size:1.05rem}
-.org span{font-size:.9rem;color:#c6ccd9}
-.org-note{text-align:center;color:#c6ccd9;font-size:.88rem;margin:1rem 0 0}
+/* footer */
+.ft{background:#2b3038;color:#c4c9d0;font-size:15px;padding:40px 0 48px}
+.ft .links{display:flex;flex-wrap:wrap;gap:20px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid #454b55}
+.ft .links a{color:#fff;font-weight:600}
+.ft .row{display:flex;align-items:center;gap:16px}
+.ft img{width:48px;height:48px;background:#fff;border-radius:50%;padding:3px}
+.ft b{display:block;color:#fff;font-size:17px}
+.ft .copy{margin-top:18px;font-size:13px;color:#8b929b}
 
-/* concierge desk: fee + contacts */
-.desk{max-width:640px;margin:0 auto;display:grid;gap:1.2rem}
-.key{background:var(--wall);color:var(--white);padding:1.6rem 1.4rem 1.4rem;text-align:center;border-radius:999px 999px 0 0;outline:1px solid var(--brass);outline-offset:-10px}
-.key .bank{font-family:var(--f-sc);letter-spacing:.24em;color:var(--brass-soft);font-size:.82rem;margin-top:1.2rem;display:block}
-.key .num{display:block;font-family:var(--f-num);font-weight:600;font-size:clamp(2rem,9vw,2.7rem);line-height:1.2;color:var(--white);font-variant-numeric:lining-nums tabular-nums;user-select:all;margin:.2rem 0}
-.key .holder{display:block;color:#c6ccd9;font-size:.9rem;margin-bottom:1rem}
-.key .status{color:#c6ccd9;text-align:center}
-.bell{margin:0;background:var(--white);border:1px solid var(--stone-vein);padding:.2rem 1.2rem}
-.bell div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--stone-vein)}
-.bell div:last-child{border-bottom:0}
-.bell dt{color:var(--ink-soft);font-size:.92rem}
-.bell dd{margin:0;font-family:var(--f-num);font-weight:600;font-size:1.35rem;font-variant-numeric:lining-nums tabular-nums}
-.bell a{color:var(--wall);text-decoration:none}
+/* music toggle */
+.bgm-btn{position:fixed;right:16px;bottom:16px;z-index:60;height:40px;padding:0 14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.bgm-btn .bars{display:flex;gap:2px;align-items:flex-end;height:12px}
+.bgm-btn .bars i{width:2px;height:4px;background:var(--navy)}
+.bgm-btn.on .bars i{height:12px}
+.bgm-btn.on .bars i:nth-child(2){height:8px}
 
-/* hotel-site top bar */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--wall-deep)}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--wall-deep);border-bottom:1px solid rgba(179,146,86,.5)}
-.topbar .in{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;max-width:1100px}
-.brand{display:flex;align-items:center;gap:.6rem;color:var(--white);text-decoration:none;font-size:.82rem;line-height:1.3;min-width:0}
-.brand img{width:32px;height:32px;border-radius:50%;flex:none}
-.brand b{display:block;font-family:var(--f-sc);letter-spacing:.2em;color:var(--brass-soft);font-size:.72rem;font-weight:600}
-.menu{display:none;gap:1.4rem;font-size:.88rem}
-.menu a{color:#d9dde6;text-decoration:none;letter-spacing:.04em}
-.menu a:hover{color:var(--brass-soft)}
-.topbar .btn{min-height:40px;padding:0 1rem;font-size:.86rem;flex:none}
-@media (min-width:860px){.menu{display:flex}}
-
-/* chandelier */
-.chandelier-img{display:block;width:min(560px,100%);height:auto;margin:0 auto}
-.door-in .chandelier-img{width:min(430px,108%);margin:-2.6rem auto -1.2rem}
-.about-light{display:block;width:min(360px,80%);margin:-1rem auto .5rem;opacity:.85}
-@media (prefers-reduced-motion:no-preference){
-  .door-in .chandelier-img{animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 0}
-  @keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+@media (max-width:1080px){
+  .gnb{display:none}.menu-btn{display:block}
+  .quick ul{grid-template-columns:repeat(3,1fr)}
+  .quick li:nth-child(4){border-left:0}
+  .quick li:nth-child(n+4){border-top:1px solid var(--line-l)}
+  .photos{grid-template-columns:repeat(2,1fr)}
 }
-
-/* booking bar, as on hotel home pages */
-.booking{background:var(--white);border:1px solid var(--brass);max-width:900px;margin:-1px auto 0;display:grid;grid-template-columns:repeat(3,1fr) auto;position:relative;z-index:2}
-.booking div{padding:1rem 1.2rem;border-right:1px solid var(--stone-vein);min-width:0}
-.booking dt{font-family:var(--f-sc);letter-spacing:.22em;font-size:.72rem;color:var(--brass);font-weight:600}
-.booking dd{margin:0;font-family:var(--f-title);font-weight:700;color:var(--wall);font-size:1rem;line-height:1.4}
-.booking .go{display:flex;align-items:center;justify-content:center;background:var(--wall);color:var(--white);text-decoration:none;font-weight:700;padding:0 1.6rem;letter-spacing:.06em;min-height:64px}
-.booking .go:focus-visible{outline:2px solid var(--brass);outline-offset:-4px}
-.booking-wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));background:linear-gradient(var(--wall) 0 50%,transparent 50%)}
-@media (max-width:700px){
-  .booking{grid-template-columns:1fr 1fr}
-  .booking div:nth-child(2){border-right:0}
-  .booking div:nth-child(-n+2){border-bottom:1px solid var(--stone-vein)}
-  .booking div:nth-child(3){border-right:0;grid-column:1/-1}
-  .booking .go{grid-column:1/-1}
+@media (max-width:820px){
+  body{font-size:16px}
+  .util .in>span{display:none}.util .in{justify-content:flex-end}
+  .hd .in{height:64px}.brand img{width:40px;height:40px}.brand b{font-size:17px}.brand small{font-size:12px}
+  html{scroll-padding-top:70px}
+  .visual .in{grid-template-columns:1fr}
+  .visual .txt{padding:36px 20px 32px;order:2}
+  .visual h1{font-size:30px}
+  .visual .lead{font-size:16px}
+  .visual .ph{aspect-ratio:16/9}
+  .quick a{padding:20px 6px;font-size:15px}.quick svg{width:34px;height:34px}
+  .sec{padding:52px 0}
+  .tit h2{font-size:24px}.tit p{display:none}
+  .news,.about-grid{grid-template-columns:1fr}
+  .purpose{grid-template-columns:1fr}
+  .tbl th{width:110px;white-space:normal}
+  .tbl th,.tbl td{padding:12px}
+  .chart{padding:24px 16px}
+  .chart ul{grid-template-columns:1fr 1fr;border-top:0;padding-top:16px}
+  .chart li:before{display:none}
+  .photos,.photos.wide{grid-template-columns:1fr 1fr;gap:12px}
+  .lead-photo{grid-column:1/-1;grid-row:auto}
+  .lead-photo .im{aspect-ratio:16/9}
+  .card figcaption{padding:10px 12px}
+  .sponsor{flex-wrap:wrap}.sponsor .b{margin-left:0;width:100%}
+  .board a{flex-wrap:wrap;gap:6px 10px;padding:14px 4px}
+  .board .t{flex-basis:100%;order:3}
 }
-
-.door-in .cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;width:min(320px,100%)}
-.door-in .cta .btn{width:100%;min-height:52px}
-
-/* association flag hung in the entrance */
-.flag{margin:.4rem auto .6rem;width:min(360px,90%);padding:8px;border:1px solid var(--brass);background:var(--wall-deep)}
-.flag img{width:100%;outline:1px solid rgba(179,146,86,.5)}
-
-/* background music toggle */
-.bgm-btn{position:fixed;z-index:20;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  display:flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .9rem;background:var(--wall-deep);color:var(--brass-soft);
-  border:1px solid var(--brass);font:inherit;font-size:.82rem;font-weight:500;cursor:pointer;letter-spacing:.03em}
-.bgm-btn:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.bgm-btn .bars{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
-.bgm-btn .bars i{width:2px;background:var(--brass);height:4px}
-.bgm-btn.on .bars i{animation:eq 1.1s ease-in-out infinite alternate}
-.bgm-btn.on .bars i:nth-child(2){animation-delay:.3s}.bgm-btn.on .bars i:nth-child(3){animation-delay:.6s}
-@keyframes eq{to{height:12px}}
-@media (prefers-reduced-motion:reduce){.bgm-btn.on .bars i{animation:none;height:9px}}
-
-/* venue + directions */
-.venue-band{position:relative;color:var(--white);background:var(--wall) url("images/venue_hall.jpg") center/cover no-repeat}
-.venue-band::before{content:"";position:absolute;inset:0;background:rgba(11,23,47,.78)}
-.venue-band .in{position:relative;padding-block:4rem 3.4rem;text-align:center}
-.venue-band .sign h2{color:var(--white)}
-.venue-band p{margin:0 auto;max-width:30em;color:#d7dbe5}
-.venue-photos{display:grid;grid-template-columns:1.25fr 1fr;gap:1.2rem;max-width:820px;margin:0 auto 2.4rem}
-.venue-photos figure{margin:0}
-.venue-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;outline:1px solid var(--brass);outline-offset:6px}
-.venue-photos .front img{border-radius:999px 999px 0 0;outline:none;aspect-ratio:3/4;object-position:22% 50%}
-.venue-photos .front .arch-frame{padding:8px 8px 0}
-.route{max-width:640px;margin:0 auto}
-.route .facts{padding-top:.4rem}
-.maps{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:1.2rem 0 .2rem}
-.maps .btn{width:100%;min-height:50px}
-@media (max-width:560px){.venue-photos{grid-template-columns:1fr}.venue-photos .front{max-width:320px;margin:0 auto;width:100%}}
-
-/* alumni BAND invitation */
-.band-card{max-width:520px;margin:2.6rem auto 0;padding:2rem 1.4rem 1.4rem;text-align:center;border:1px solid var(--brass);outline:1px solid rgba(179,146,86,.45);outline-offset:6px;display:grid;justify-items:center;gap:.7rem}
-.band-card h3{margin:.3rem 0 0;font-family:var(--f-title);font-weight:700;font-size:1.3rem;color:var(--white)}
-.band-card p{margin:0;color:#c6ccd9;font-size:.93rem}
-.band-card .code{font-size:.9rem;color:#c6ccd9;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}
-.band-card .code b{font-family:var(--f-num);font-size:1.35rem;letter-spacing:.08em;color:var(--brass-soft);font-weight:600;user-select:all}
-.code-copy{background:transparent;border:1px solid var(--brass);color:var(--brass-soft);font:inherit;font-size:.82rem;padding:.2rem .6rem;cursor:pointer}
-.band-card .btn{min-width:min(280px,100%)}
-.band-card .status{color:#c6ccd9;margin:0}
-
-.affiliates em{display:block;font-style:normal;font-family:var(--f-sc);letter-spacing:.12em;font-size:.82rem;color:var(--brass-soft);margin:-.1rem 0 .3rem}
-.affiliates b{font-family:var(--f-num);font-size:1.6rem;letter-spacing:.12em;font-weight:600}
-@media (max-width:440px){.org.affiliates{grid-template-columns:1fr 1fr}}
-.affiliates .club b{font-family:var(--f-title);font-size:1.12rem;letter-spacing:0;font-weight:700}
-.affiliates .club em{margin:0 0 .2rem}
-.affiliates .club a{font-size:.85rem;color:#c6ccd9;text-decoration-color:var(--brass);text-underline-offset:3px}
-
-footer{padding-block:2.6rem calc(2.6rem + env(safe-area-inset-bottom,0px));text-align:center;border-top:6px double var(--brass)}
-footer img{width:44px;height:44px;border-radius:50%;margin:0 auto .8rem}
-footer b{display:block;font-family:var(--f-title);color:var(--white);font-weight:700}
-footer span{font-size:.85rem;color:#c6ccd9}
-
-@media (max-width:600px){
-  .film{grid-template-columns:1fr;justify-items:center}
-  .film .arch-frame{width:min(300px,100%)}
-  .film .cta{justify-content:center}
-  .board li{grid-template-columns:1fr;gap:.2rem}
-  .facts div{grid-template-columns:4.6rem 1fr}
-  .trio{grid-template-columns:1fr}
-  .trio div+div{border-left:0;border-top:1px solid rgba(179,146,86,.5)}
-}
-@media (max-width:440px){
-  .alcoves{grid-template-columns:1fr;max-width:340px}
-  .org{grid-template-columns:1fr}
-}
-
-/* ivory lobby: flowing ribbon ceiling (drawn SVG) behind the entrance and the light sections */
-.hero{background:#ece1cb url("images/lobby-waves.svg") center/cover no-repeat;color:var(--white)}
-.hero .door{background:rgba(255,250,240,.35)}
-.hero .door-in{background:var(--wall);}
-.booking-wrap{background:linear-gradient(transparent 0 50%,transparent 50%)}
-.marble{background:linear-gradient(rgba(246,240,229,.9),rgba(246,240,229,.9)),url("images/lobby-waves.svg") center/cover no-repeat;background-color:#f6f0e5}
-.thesis{max-width:720px;margin:2rem auto 0;border:1px solid var(--brass);outline:1px solid rgba(179,146,86,.45);outline-offset:5px;padding:1.4rem 1rem;text-align:center;display:grid;justify-items:center;gap:.5rem}
-.thesis b{font-family:var(--f-title);font-size:1.2rem;color:var(--white)}
-.thesis p{margin:0;color:#cbbfa8;font-size:.95rem}
-.thesis figure{margin:.8rem 0 0;width:100%}
-.thesis img{width:100%;outline:1px solid var(--brass);outline-offset:5px}
-
-/* plain print finish: Korean labels, no glow, no motion, no shadows */
-.plaque{font-family:var(--f-title);font-weight:500;letter-spacing:.12em}
-.brand b{font-family:var(--f-title);letter-spacing:.08em}
-.door-in .chandelier-img{animation:none!important}
-.booking dt,.trio b,.org em,.date span,.key .bank,.biz em{font-family:var(--f-title)!important;letter-spacing:.04em!important}
 </style>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
 
-<nav class="topbar" aria-label="페이지 메뉴">
+<div class="util">
   <div class="in">
-    <a class="brand" href="#top"><img src="images/logo.png" alt="" width="240" height="240"><span><b>명지대학원</b>보안·안보학과 총동문회</span></a>
-    <div class="menu"><a href="#about">동문회 소개</a><a href="#night">행사 사진</a><a href="#gallery">갤러리</a><a href="#support">후원</a><a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드</a><a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a><a href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 계획</a><a href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨</a><a href="https://kongsu02-hue.github.io/mju2026/recreation/">레크리에이션</a></div>
-    <a class="btn solid" href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드 가입</a>
+    <span>회원 상호 간 친목 · 사회 활동 지원 · 모교 발전</span>
+    <ul>
+      <li><a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드 가입</a></li>
+      <li><a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a></li>
+      <li><a href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획</a></li>
+    </ul>
   </div>
-</nav>
+</div>
 
-<header class="wall hero" id="top">
+<header class="hd" id="top">
   <div class="in">
-    <div class="door">
-      <div class="door-in">
-        <img class="chandelier-img" src="images/chandelier.svg" alt="" width="600" height="640">
-        <figure class="flag"><img src="images/flag.jpg?v=2" alt="보안·안보학과 총동문회 깃발: 나무 엠블럼과 保安·安保學科 總同門會, 保安經營工學·防産安保學·融合保安安保學" width="900" height="684"></figure>
-        <span class="plaque">명지대학원 보안·안보학과</span>
+    <a class="brand" href="#top"><img src="images/logo.png" alt="" width="240" height="240"><span><small>명지대학원</small><b>보안·안보학과 총동문회</b></span></a>
+    <nav aria-label="주 메뉴">
+      <ul class="gnb">
+        <li><a href="#about">동문회 소개</a></li>
+        <li><a href="#org">조직</a></li>
+        <li><a href="#night">행사 사진</a></li>
+        <li><a href="#gallery">활동</a></li>
+        <li><a href="#support">후원</a></li>
+        <li><a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="전체 메뉴"><i></i><i></i><i></i></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="전체 메뉴">
+    <a href="#about">동문회 소개</a><a href="#org">조직</a><a href="#night">행사 사진</a><a href="#gallery">활동</a><a href="#support">후원</a>
+    <a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a><a href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획(안)</a>
+    <a href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨</a><a href="https://kongsu02-hue.github.io/mju2026/recreation/">레크리에이션</a>
+    <a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드 가입</a>
+  </nav>
+</header>
+
+<main id="content">
+  <section class="visual" aria-label="대표 안내">
+    <div class="in">
+      <div class="txt">
+        <p class="eyebrow">명지대학원 보안·안보학과</p>
         <h1>총동문회</h1>
-        <p class="place">친목 · 사회 활동 지원 · 모교 발전</p>
-        <div class="cta">
-          <a class="btn solid" href="#about">동문회 소개</a>
-          <a class="btn" href="#night">행사 사진</a>
-          <a class="btn" href="#gallery">갤러리</a>
-          <a class="btn" href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a>
-          <a class="btn" style="grid-column:1/-1" href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획(안)</a>
-          <a class="btn solid" style="grid-column:1/-1" href="https://kongsu02-hue.github.io/mju2026/lucky/">행운권 추첨 보기</a>
-          <a class="btn" style="grid-column:1/-1" href="https://kongsu02-hue.github.io/mju2026/recreation/">레크리에이션 · 게임 고르기</a>
+        <p class="lead">보안경영공학 · 방산안보 · 융합보안안보 전공 동문이 함께하는 모임입니다. 회원 간 친목을 다지고, 사회 활동을 지원하며, 모교 발전에 기여합니다.</p>
+        <div class="btns">
+          <a class="b pri" href="#about">동문회 소개</a>
+          <a class="b line" href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드 가입</a>
+        </div>
+      </div>
+      <div class="ph">
+        <img src="images/event_group_2026-12-16.jpg" alt="'2026 총동문회 정기총회 및 송년의 밤' 현수막 앞에서 동문들이 주먹을 들고 찍은 단체사진" width="1400" height="788">
+        <span>2026 정기 총회 · 송년의 밤</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="quick" aria-label="바로가기">
+    <div class="in">
+      <ul>
+        <li><a href="https://kongsu02-hue.github.io/mju2026/bylaws/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 5h15l7 7v23H10z"/><path d="M25 5v7h7M15 19h12M15 24h12M15 29h8"/></svg>총동문회 회칙</a></li>
+        <li><a href="https://kongsu02-hue.github.io/mju2026/plan2027/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="9" width="28" height="25" rx="2"/><path d="M6 16h28M13 5v7M27 5v7M12 22h4M18 22h4M24 22h4M12 28h4M18 28h4"/></svg>2027 사업 계획(안)</a></li>
+        <li><a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="14" r="5"/><circle cx="27" cy="16" r="4"/><path d="M5 33c0-6 4.5-10 10-10s10 4 10 10M24 24c5 0 10 3 10 9"/></svg>밴드 가입</a></li>
+        <li><a href="#night"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="22" rx="2"/><path d="M14 10l2-4h8l2 4"/><circle cx="20" cy="21" r="6"/></svg>행사 사진</a></li>
+        <li><a href="https://kongsu02-hue.github.io/mju2026/lucky/"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 12h30v5a3 3 0 0 0 0 6v5H5v-5a3 3 0 0 0 0-6z"/><path d="M15 12v16" stroke-dasharray="2 3"/></svg>행운권 추첨</a></li>
+        <li><a href="https://kongsu02-hue.github.io/mju2026/recreation/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="12" width="30" height="18" rx="9"/><path d="M13 18v6M10 21h6"/><circle cx="26" cy="19" r="1.2"/><circle cx="29" cy="23" r="1.2"/></svg>레크리에이션</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="sec" id="news">
+    <div class="in">
+      <div class="tit"><h2>알림 · 소식</h2><p>총동문회 주요 활동</p></div>
+      <div class="news">
+        <ul class="board">
+          <li><a href="#night"><span class="tag">행사</span><span class="t">2026 정기 총회 및 송년의 밤 개최</span><time datetime="2026-12-16">2026.12.16</time></a></li>
+          <li><a href="#gallery"><span class="tag g">지원</span><span class="t">논문심사(3차) 후배 다과 지원</span><time datetime="2026-12-03">2026.12.03</time></a></li>
+          <li><a href="#gallery"><span class="tag g">동호회</span><span class="t">등산동호회 청계산 산행</span><time datetime="2026-08-15">2026.08.15</time></a></li>
+          <li><a href="#gallery"><span class="tag">축하</span><span class="t">2026 학위수여 축하 · 졸업 동문 환영</span><time>2026</time></a></li>
+          <li><a href="https://kongsu02-hue.github.io/mju2026/plan2027/"><span class="tag">안내</span><span class="t">2027 사업 계획(안)</span><time>2027</time></a></li>
+        </ul>
+        <div class="box">
+          <h4>총동문회 밴드</h4>
+          <p>공지와 행사 소식, 동문 소식을 밴드에서 함께 나눕니다.</p>
+          <div class="code">초대 코드 <b id="bandcode">THD-CR9-59</b><button type="button" data-copy="bandcode" data-out="bstatus">복사</button></div>
+          <a class="b pri" href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드 가입하기</a>
+          <p class="status" id="bstatus" role="status"></p>
         </div>
       </div>
     </div>
-  </div>
-</header>
+  </section>
 
-<main>
-  <section class="wall" id="about">
+  <section class="sec gray" id="about">
     <div class="in">
-      <img class="about-light" src="images/chandelier.svg" alt="" width="600" height="640" loading="lazy">
-      <div class="sign"><h2>총동문회 소개</h2></div>
-      <div class="trio">
-        <div><b>친목</b><span>회원 상호 간 친목 도모</span></div>
-        <div><b>지원</b><span>사회 활동 지원</span></div>
-        <div><b>모교</b><span>모교 발전 기여</span></div>
-      </div>
-      <div class="majors"><span class="plaque">전공</span><p>보안경영공학<i>·</i>방산안보<i>·</i>융합보안안보</p></div>
-      <div class="c" style="margin-bottom:1rem"><span class="plaque">산하 조직</span></div>
-      <div class="org affiliates">
-        <div><b>MSD</b><em>Myongji Security Doctor</em><span>박사들 모임</span></div>
-        <div><b>MSG</b><em>Myongji Security General</em><span>장군단 모임</span></div>
-        <div class="club"><em>동호회</em><b>골프동호회</b><a href="#gallery">활동 사진 보기</a></div>
-        <div class="club"><em>동호회</em><b>등산동호회</b><a href="#gallery">활동 사진 보기</a></div>
-      </div>
-      <p class="org-note" style="margin-bottom:2.8rem">총동문회 산하 조직</p>
-      <div class="c" style="margin-bottom:1rem"><span class="plaque">사무처 조직</span></div>
-      <div class="org">
-        <div class="top"><b>사무총장</b><span>본회 제반 사무 총괄 및 대외 협력 창구</span></div>
-        <div><b>사무국장</b><span>회원 관리, 총회 준비, 행정 업무</span></div>
-        <div><b>재정국장</b><span>예산, 회계, 재무 관리</span></div>
-        <div><b>대외협력국장</b><span>산·학·연·관 협력 및 대외 네트워크</span></div>
-        <div><b>인사복지국장</b><span>인사, 조직 관리, 회원 복지(근조기 지원 등)</span></div>
-      </div>
-      <p class="org-note">원우회단 · 총동문회와 원우회 간 협력</p>
-      <div class="cta" style="margin-top:2.2rem"><a class="btn solid" href="https://kongsu02-hue.github.io/mju2026/bylaws/">총동문회 회칙 보기</a><a class="btn" href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획(안)</a></div>
-      <div class="band-card">
-        <span class="plaque">밴드</span>
-        <h3>총동문회 밴드</h3>
-        <p>공지와 행사 소식, 동문 소식을 밴드에서 함께 나눕니다.</p>
-        <div class="code">초대 코드 <b id="bandcode">THD-CR9-59</b> <button type="button" class="code-copy" data-copy="bandcode" data-out="bstatus">복사</button></div>
-        <a class="btn solid" href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">총동문회 밴드 가입하기</a>
-        <p class="status" id="bstatus" role="status"></p>
+      <div class="tit"><h2>동문회 소개</h2><p>설립 목적 · 전공 · 산하 조직</p></div>
+      <div class="about-grid">
+        <div>
+          <h3 class="bar" style="margin-top:0">설립 목적</h3>
+          <ul class="purpose">
+            <li><b>친목</b><span>회원 상호 간 친목 도모</span></li>
+            <li><b>지원</b><span>회원의 사회 활동 지원</span></li>
+            <li><b>모교</b><span>모교 발전 기여</span></li>
+          </ul>
+          <h3 class="bar">전공 및 산하 조직</h3>
+          <table class="tbl">
+            <tr><th scope="row">전공</th><td>보안경영공학 · 방산안보 · 융합보안안보</td></tr>
+            <tr><th scope="row">MSD</th><td>박사들 모임<small>Myongji Security Doctor</small></td></tr>
+            <tr><th scope="row">MSG</th><td>장군단 모임<small>Myongji Security General</small></td></tr>
+            <tr><th scope="row">동호회</th><td>골프동호회 · 등산동호회</td></tr>
+          </table>
+          <div class="btns" style="margin-top:20px">
+            <a class="b pri" href="https://kongsu02-hue.github.io/mju2026/bylaws/">총동문회 회칙 보기</a>
+            <a class="b" href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획(안)</a>
+          </div>
+        </div>
+        <figure class="flag">
+          <img src="images/flag.jpg?v=2" alt="보안·안보학과 총동문회 깃발: 나무 엠블럼과 保安·安保學科 總同門會, 保安經營工學·防産安保學·融合保安安保學" width="900" height="684" loading="lazy">
+          <figcaption>총동문회 깃발</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="wall" id="night">
+  <section class="sec" id="org">
     <div class="in">
-      <div class="sign"><h2>2026 정기 총회 · 송년의 밤</h2></div>
-      <figure style="margin:0 auto 1.8rem;max-width:720px">
-        <img src="images/event_group_2026-12-16.jpg" alt="'2026 총동문회 정기총회 및 송년의 밤' 현수막 앞에서 동문들이 주먹을 들고 찍은 단체사진" width="1400" height="788" loading="lazy" style="width:100%;outline:1px solid var(--brass);outline-offset:6px">
-        <figcaption>2026. 12. 16 · 단체사진</figcaption>
-      </figure>
-      <div class="night-grid">
-        <figure><img src="images/event_toast_2026-12-16.jpg" alt="긴 테이블에 둘러앉은 동문들이 잔을 들어 건배하는 모습" width="788" height="1400" loading="lazy"><figcaption>다 함께 건배</figcaption></figure>
-        <figure><img src="images/event_award1_2026-12-16.jpg" alt="행사장에서 수상자와 시상자가 상장을 들고 나란히 선 모습" width="1122" height="1400" loading="lazy"><figcaption>시상</figcaption></figure>
-        <figure><img src="images/event_award2_2026-12-16.jpg" alt="수상자와 시상자가 상장을 함께 들고 찍은 기념사진" width="1400" height="1122" loading="lazy"><figcaption>시상</figcaption></figure>
+      <div class="tit"><h2>조직</h2><p>사무처 조직도</p></div>
+      <div class="chart">
+        <div class="head"><b>사무총장</b><span>제반 사무 총괄 · 대외 협력 창구</span></div>
+        <div class="stem"></div>
+        <ul>
+          <li><b>사무국장</b><span>회원 관리, 총회 준비, 행정 업무</span></li>
+          <li><b>재정국장</b><span>예산, 회계, 재무 관리</span></li>
+          <li><b>대외협력국장</b><span>산·학·연·관 협력 및 대외 네트워크</span></li>
+          <li><b>인사복지국장</b><span>인사, 조직 관리, 회원 복지(근조기 지원 등)</span></li>
+        </ul>
+        <p class="note">원우회단 · 총동문회와 원우회 간 협력</p>
       </div>
     </div>
   </section>
 
-
-
-
-
-  <section class="walnut" id="gallery">
+  <section class="sec gray" id="night">
     <div class="in">
-      <div class="sign"><h2>올해의 동문회</h2></div>
-      <figure style="margin:0 auto 1.6rem;max-width:720px">
-        <img src="images/graduation_2026.jpg" alt="학위복을 입은 졸업 동문들과 총동문회 임원들이 '졸업을 진심으로 축하합니다' 현수막 앞에서 찍은 단체사진" width="1400" height="788" loading="lazy" style="width:100%;outline:1px solid var(--brass);outline-offset:6px">
-        <figcaption>2026 학위수여 축하 · 졸업 동문 여러분을 환영합니다</figcaption>
-      </figure>
-      <div class="alcoves">
-        <figure><div class="arch-frame"><img class="arch" src="images/hiking_2026-08-15.jpg" alt="청계산 등산안내도 앞에서 총동문회 등산 동호회 현수막을 들고 찍은 단체사진" width="1400" height="788" loading="lazy"></div><figcaption>등산 동호회 · 청계산 · 2026. 8. 15</figcaption></figure>
-        <figure class="golf"><div class="arch-frame"><img class="arch" src="images/golf_club.jpg" alt="소나무 아래에서 명지대학교 골프 동호회 현수막을 들고 찍은 단체사진" width="563" height="1000" loading="lazy"></div><figcaption>골프 동호회</figcaption></figure>
-      </div>
-      <div class="thesis"><b>논문심사 지원</b><p>6월·12월 논문심사 때 후배들에게 다과를 지원했습니다</p><figure><img src="images/thesis_2026-12-03.jpg" alt="논문심사 3차 심사장, 책상마다 다과와 음료가 놓여 있고 심사위원들이 발표 화면을 보고 있는 모습" width="1400" height="1050" loading="lazy"><figcaption>논문심사 3차 심사 · 2026. 12. 3</figcaption></figure></div>
+      <div class="tit"><h2>행사 사진</h2><p>2026 정기 총회 · 송년의 밤 (2026. 12. 16)</p></div>
+      <ul class="photos">
+        <li class="lead-photo"><figure class="card"><div class="im"><img src="images/event_group_2026-12-16.jpg" alt="'2026 총동문회 정기총회 및 송년의 밤' 현수막 앞 단체사진" width="1400" height="788" loading="lazy"></div><figcaption><b>단체사진</b><span>2026. 12. 16</span></figcaption></figure></li>
+        <li><figure class="card"><div class="im"><img src="images/event_toast_2026-12-16.jpg" alt="긴 테이블에 둘러앉은 동문들이 잔을 들어 건배하는 모습" width="788" height="1400" loading="lazy"></div><figcaption><b>다 함께 건배</b><span>2026. 12. 16</span></figcaption></figure></li>
+        <li><figure class="card"><div class="im"><img src="images/event_award1_2026-12-16.jpg" alt="수상자와 시상자가 상장을 들고 나란히 선 모습" width="1122" height="1400" loading="lazy"></div><figcaption><b>시상</b><span>2026. 12. 16</span></figcaption></figure></li>
+        <li><figure class="card"><div class="im"><img src="images/event_award2_2026-12-16.jpg" alt="수상자와 시상자가 상장을 함께 들고 찍은 기념사진" width="1400" height="1122" loading="lazy"></div><figcaption><b>시상</b><span>2026. 12. 16</span></figcaption></figure></li>
+        <li><figure class="card"><div class="im"><img src="images/graduation_2026.jpg" alt="학위복을 입은 졸업 동문들과 임원들의 단체사진" width="1400" height="788" loading="lazy"></div><figcaption><b>학위수여 축하</b><span>2026</span></figcaption></figure></li>
+      </ul>
     </div>
   </section>
 
-
-  <section class="wall" id="support">
+  <section class="sec" id="gallery">
     <div class="in">
-      <div class="sign"><h2>후원</h2></div>
-      <div class="support-wrap"><a class="sponsor-btn" href="https://kongsu02-hue.github.io/mju2026/sponsor/"><img src="sponsor/willa-thumb.jpg?v=20261217062039" alt="" width="240" height="414"><span><em>후원</em><b>김원태 원우</b><small>윌라 3개월 구독권 50매</small></span></a></div>
+      <div class="tit"><h2>활동</h2><p>동호회 · 후배 지원</p></div>
+      <ul class="photos wide">
+        <li><figure class="card"><div class="im"><img src="images/hiking_2026-08-15.jpg" alt="청계산 등산안내도 앞에서 등산 동호회 현수막을 들고 찍은 단체사진" width="1400" height="788" loading="lazy"></div><figcaption><b>등산동호회 · 청계산</b><span>2026. 8. 15</span></figcaption></figure></li>
+        <li><figure class="card"><div class="im"><img src="images/golf_club.jpg" alt="소나무 아래에서 골프 동호회 현수막을 들고 찍은 단체사진" width="563" height="1000" loading="lazy" style="object-position:50% 85%"></div><figcaption><b>골프동호회</b><span>정기 라운딩</span></figcaption></figure></li>
+        <li><figure class="card"><div class="im"><img src="images/thesis_2026-12-03.jpg" alt="논문심사장 책상마다 다과와 음료가 놓여 있는 모습" width="1400" height="1050" loading="lazy"></div><figcaption><b>논문심사 다과 지원</b><span>매년 6월 · 12월 (사진: 2026. 12. 3)</span></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec gray" id="support">
+    <div class="in">
+      <div class="tit"><h2>후원</h2><p>총동문회에 보내 주신 후원</p></div>
+      <div class="sponsor">
+        <img src="sponsor/willa-thumb.jpg?v=20261218084145" alt="" width="240" height="414" loading="lazy">
+        <div><b>김원태 원우</b><span>윌라 3개월 구독권 50매</span></div>
+        <a class="b" href="https://kongsu02-hue.github.io/mju2026/sponsor/">자세히 보기</a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="wall">
+<footer class="ft">
   <div class="in">
-    <img src="images/logo.png" alt="" width="240" height="240" loading="lazy">
-    <b>명지대학원 보안·안보학과 총동문회</b>
-    <span>회원 상호 간 친목 · 사회 활동 지원 · 모교 발전</span>
+    <div class="links">
+      <a href="#about">동문회 소개</a><a href="https://kongsu02-hue.github.io/mju2026/bylaws/">회칙</a><a href="https://kongsu02-hue.github.io/mju2026/plan2027/">2027 사업 계획(안)</a><a href="https://band.us/n/a1acbab2sfR50" target="_blank" rel="noopener">밴드</a>
+    </div>
+    <div class="row">
+      <img src="images/logo.png" alt="" width="240" height="240" loading="lazy">
+      <div><b>명지대학원 보안·안보학과 총동문회</b>회원 상호 간 친목 · 사회 활동 지원 · 모교 발전</div>
+    </div>
+    <p class="copy">© 2026 명지대학원 보안·안보학과 총동문회</p>
   </div>
 </footer>
-
+<script>
+(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('mnav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){n.classList.remove('open');b.setAttribute('aria-expanded','false');});});})();
+</script>
 <audio id="bgm" src="audio/canon.mp3" loop autoplay preload="auto"></audio>
 <button class="bgm-btn" id="bgmBtn" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="bgmLabel">음악 켜기</span></button>
 <script>
@@ -489,4 +454,5 @@ footer span{font-size:.85rem;color:#c6ccd9}
 })();
 </script>
 
+</body>
 </html>
