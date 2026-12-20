@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="20261220180634">
+<meta name="description" content="2027 신년맞이 청계산 등산 · 1월 9일(토) 오전 9시 30분 청계산입구역 2번 출구 · 회비 1인 2만원">
+<meta property="og:title" content="새해 첫 산행, 청계산에서 만나요 · 2027 신년맞이 등산">
+<meta property="og:description" content="1월 9일(토) 오전 9시 30분 · 청계산입구역 2번 출구 · 회비 1인 2만원(신년 오찬)">
+<meta property="og:image" content="https://kongsu02-hue.github.io/mju2026/hiking2027/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<script>
+(function(){
+  var BUILD="20261220180634";
+  try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
+  try{
+    fetch('../version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.build&&j.build!==BUILD){
+        var k='reloaded-'+j.build; try{ if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+j.build+location.hash);
+      }
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
+<title>2027 신년맞이 청계산 등산 초대장 · 명지대학원 보안·안보학과 총동문회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="../rsvp/style.css?v=20261220180634">
+<style>
+.wrap{max-width:640px}
+.poster{display:block;width:100%;height:auto;border:1px solid var(--brass)}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.dl .btn{margin-top:0}
+.wide{grid-column:1/-1}
+h1{font-size:clamp(1.6rem,7vw,2.1rem);margin:.6rem 0 1.2rem}
+.acct{margin-top:26px;border:1px solid var(--brass);padding:18px 18px 14px;text-align:center}
+.acct small{display:block;letter-spacing:.1em}
+.acct b{display:block;font-size:1.6rem;margin:.2rem 0;letter-spacing:.03em}
+.acct p{margin:.3rem 0 0;font-size:.92rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="top" href="../"><img src="../images/logo.png" alt="" width="240" height="240"><span>명지대학원 보안·안보학과 총동문회</span></a>
+  <span class="plaque">신년 등산 초대</span>
+  <h1>2027 신년맞이 청계산 등산</h1>
+  <a href="poster.jpg"><img class="poster" src="poster-web.jpg?v=20261220180634" alt="초대장 포스터: 새해 첫 산행, 청계산에서 만나요. 2027년 1월 9일 토요일 오전 9시 30분, 신분당선 청계산입구역 2번 출구 집결. 코스 원터골 → 깔딱고개 → 매바위 → 매봉 왕복 약 3시간. 회비 1인 2만원, 하산 후 신년 오찬. 준비 등산화(권고), 방한복·모자·장갑, 물과 간단한 간식. 회신 1월 5일(화)까지, 사무국장 강태영 010-5070-9522. 산행이 어려운 분은 오후 1시 신년 오찬에 바로 오셔도 됩니다." width="1191" height="1684"></a>
+  <div class="acct">
+    <small>참석비 1인 2만원 · 카카오뱅크</small>
+    <b id="acct">3333-32-3358712</b>
+    <small>예금주 명지대학원 보안·안보학과 총동문회</small>
+    <button class="btn" type="button" id="cp" style="margin-top:12px">계좌번호 복사</button>
+    <p id="st" role="status"></p>
+  </div>
+  <div class="dl">
+    <a class="btn" href="poster.jpg" download="2027_신년맞이_청계산등산_초대장.jpg">이미지 내려받기</a>
+    <a class="btn line" href="poster.pdf" download="2027_신년맞이_청계산등산_초대장_A4.pdf">인쇄용 PDF (A4)</a>
+    <a class="btn line wide" href="../">총동문회 홈으로</a>
+  </div>
+  <p class="foot">휴대폰에서는 포스터를 길게 눌러 저장한 뒤 단톡방·밴드에 올리시면 됩니다</p>
+</main>
+<script>
+document.getElementById('cp').addEventListener('click',function(){
+  var el=document.getElementById('acct'),st=document.getElementById('st'),t='카카오뱅크 '+el.textContent.trim();
+  function fb(){var r=document.createRange();r.selectNodeContents(el);var x=getSelection();x.removeAllRanges();x.addRange(r);st.textContent='선택했습니다. 길게 눌러 복사하세요.';}
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){st.textContent='복사했습니다.';},fb);} else fb(); }catch(e){fb();}
+});
+</script>
+</body>
+</html>
