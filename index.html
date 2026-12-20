@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="20261220202205">
+<meta name="build" content="20261220202849">
 <script>
 /* Always show the latest page at the clean address: compare with version.json (fetched past caches);
    if this copy is stale, reload once via ?v=… and then tidy the address bar back to /mju2026/. */
 (function(){
-  var BUILD="20261220202205";
+  var BUILD="20261220202849";
   try{ if(location.search.indexOf('v=')>-1) history.replaceState(null,'',location.pathname+location.hash); }catch(e){}
   try{
     fetch('version.json?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
@@ -89,7 +89,8 @@ button{font:inherit}
 .visual .slide.hk .ph img{position:absolute;inset:0;width:100%;object-fit:contain;padding:18px 0}
 .visual .eyebrow .nt{display:inline-block;background:#b99a5b;color:#0a2148;font-size:13px;font-weight:800;padding:2px 8px;border-radius:3px;margin-right:8px}
 .visual .when{margin:16px 0 26px;padding:0;list-style:none;font-size:17px;color:#dfe6f1;line-height:1.8}
-.visual .when b{display:inline-block;width:52px;color:#d8c08a;font-weight:700}
+.visual .when li{display:flex}
+.visual .when b{flex:none;width:52px;color:#d8c08a;font-weight:700}
 .dots{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;z-index:2}
 .dots button{width:34px;height:6px;border:0;border-radius:3px;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
 .dots button[aria-current="true"]{background:#fff}
@@ -316,6 +317,7 @@ h3.bar{padding-left:12px;border-left:4px solid var(--navy);line-height:1.2;margi
         <p class="eyebrow"><span class="nt">공지</span>2027 신년맞이 청계산 등산</p>
         <h1>새해 첫 산행,<br>청계산에서 만나요</h1>
         <ul class="when">
+          <li><b>대상</b>총동문회 정회원(평생회원 등), 대학원 졸업·수료자, 참석 희망 원우</li>
           <li><b>일시</b>2027. 1. 9.(토) 오전 9시 30분</li>
           <li><b>집결</b>신분당선 청계산입구역 2번 출구</li>
           <li><b>회비</b>1인 2만원 · 1월 5일(화)까지 회신</li>
@@ -326,7 +328,7 @@ h3.bar{padding-left:12px;border-left:4px solid var(--navy);line-height:1.2;margi
         </div>
       </div>
       <a class="ph" href="https://kongsu02-hue.github.io/mju2026/hiking2027/">
-        <img src="hiking2027/poster-web.jpg?v=20261220202205" alt="2027 신년맞이 청계산 등산 초대장 포스터: 새해 첫 산행, 청계산에서 만나요. 2027년 1월 9일 토요일 오전 9시 30분, 신분당선 청계산입구역 2번 출구 집결, 원터골·깔딱고개·매바위·매봉 왕복 약 3시간, 회비 1인 2만원(하산 후 신년 오찬), 1월 5일까지 회신" width="1191" height="1684">
+        <img src="hiking2027/poster-web.jpg?v=20261220202849" alt="2027 신년맞이 청계산 등산 초대장 포스터: 새해 첫 산행, 청계산에서 만나요. 대상 총동문회 정회원(평생회원 등), 대학원 졸업·수료자, 참석 희망 원우(MSG·MSD·골프동호회·등산동호회). 2027년 1월 9일 토요일 오전 9시 30분, 신분당선 청계산입구역 2번 출구 집결, 원터골·깔딱고개·매바위·매봉 왕복 약 3시간, 회비 1인 2만원(하산 후 신년 오찬), 1월 5일까지 회신" width="1191" height="1684">
         <span>초대장 전체 보기</span>
       </a>
     </div>
@@ -389,7 +391,7 @@ h3.bar{padding-left:12px;border-left:4px solid var(--navy);line-height:1.2;margi
             <tr><th scope="row">행사 문의</th><td>사무국장 강태영 <a href="tel:010-5070-9522">010-5070-9522</a></td></tr>
             <tr><th scope="row">회비 문의</th><td>재정국장 박용철 <a href="tel:010-5074-5096">010-5074-5096</a></td></tr>
           </table>
-          <a class="poster-link" href="https://kongsu02-hue.github.io/mju2026/hiking2027/"><img src="hiking2027/poster-web.jpg?v=20261220202205" alt="" width="1191" height="1684" loading="lazy"><span><b>2027 신년맞이 청계산 등산 초대장</b>집결·코스·준비물 안내, 이미지·인쇄용 PDF 내려받기</span></a>
+          <a class="poster-link" href="https://kongsu02-hue.github.io/mju2026/hiking2027/"><img src="hiking2027/poster-web.jpg?v=20261220202849" alt="" width="1191" height="1684" loading="lazy"><span><b>2027 신년맞이 청계산 등산 초대장</b>집결·코스·준비물 안내, 이미지·인쇄용 PDF 내려받기</span></a>
         </div>
       </div>
     </div>
@@ -471,7 +473,7 @@ h3.bar{padding-left:12px;border-left:4px solid var(--navy);line-height:1.2;margi
     <div class="in">
       <div class="tit"><h2>후원</h2><p>총동문회에 보내 주신 후원</p></div>
       <div class="sponsor">
-        <img src="sponsor/willa-thumb.jpg?v=20261220202205" alt="" width="240" height="414" loading="lazy">
+        <img src="sponsor/willa-thumb.jpg?v=20261220202849" alt="" width="240" height="414" loading="lazy">
         <div><b>김원태 원우</b><span>윌라 3개월 구독권 50매</span></div>
         <a class="b" href="https://kongsu02-hue.github.io/mju2026/sponsor/">자세히 보기</a>
       </div>
