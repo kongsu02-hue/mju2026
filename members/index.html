@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- 명단이 밖으로 나가지 않도록 이 화면의 통신을 막음(글꼴만 허용) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>회원 명단 관리 · 사무국</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&display=swap">
+<style>
+:root{--navy:#10203f;--gold:#b39256;--gold-soft:#d6c095;--stone:#eeeae2;--paper:#fbfaf7;--ink:#1b2335;--soft:#5d6577;--line:#d8d1c3;--red:#8c2f2a;
+--title:"Noto Serif KR","Nanum Myeongjo",serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:break-word}
+button,input,select{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lock{min-height:100vh;background:var(--navy);color:var(--paper);display:flex;align-items:center;justify-content:center;padding:24px 20px}
+.lock form{width:100%;max-width:400px}
+.org{color:var(--gold-soft);font-size:.95rem;margin:0}
+h1{font:900 2rem/1.3 var(--title);margin:.2rem 0 .8rem}
+.lock label,.field{display:block;font-weight:700;font-size:.95rem;margin-top:1rem}
+.lock input,.field input,.field select{display:block;width:100%;min-height:50px;margin-top:.35rem;padding:.3rem .8rem;border:1px solid var(--gold);background:var(--paper);color:var(--ink);font-size:1.1rem;font-weight:400}
+.lock p.small{color:#c6ccd9;font-size:.92rem;margin:.6rem 0 0}
+.lock .big{width:100%;min-height:54px;margin-top:1.3rem;border:0;background:var(--gold);color:#0b172f;font-weight:700;font-size:1.1rem}
+.lock .text{border:0;background:none;color:var(--gold-soft);text-decoration:underline;padding:.6rem 0;margin-top:.6rem}
+.msg{min-height:1.6em;margin:.7rem 0 0;color:var(--red)}
+.lock .msg{color:#f0b3ad}
+header{background:var(--navy);color:var(--paper);border-bottom:3px solid var(--gold)}
+.in{max-width:1000px;margin:0 auto;padding:18px 20px}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header h1{font-size:1.5rem;margin:0}
+.btn{min-height:44px;padding:0 1rem;border:1px solid var(--navy);background:transparent;color:var(--navy);font-weight:700;font-size:.95rem;white-space:nowrap}
+.btn.solid{background:var(--navy);color:var(--paper)}
+.btn.red{border-color:var(--red);color:var(--red)}
+header .btn{border-color:var(--gold);color:var(--gold-soft)}
+.sum{display:flex;flex-wrap:wrap;border:1px solid var(--navy);background:var(--paper);margin:0}
+.sum div{flex:1 1 105px;padding:.6rem .8rem;box-shadow:-1px -1px 0 var(--line)}
+.sum dt{font-size:.88rem;color:var(--soft)}
+.sum dd{margin:0;font:700 1.45rem/1.3 var(--title);color:var(--navy)}
+.find{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:16px 0 10px}
+.find input,.find select{width:100%;min-height:46px;padding:0 .7rem;border:1px solid var(--navy);background:var(--paper)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.state{margin:.8rem 0 .4rem;font-size:.92rem;color:var(--soft)}
+.state.err{color:var(--red);font-weight:700}
+table{width:100%;border-collapse:collapse;background:var(--paper)}
+th{font-size:.88rem;font-weight:500;color:var(--soft);text-align:left;border-bottom:1px solid var(--navy);padding:.5rem .6rem}
+td{border-bottom:1px solid var(--line);padding:.45rem .6rem}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+.nm button{border:0;background:none;padding:.3rem 0;font-weight:700;font-size:1.08rem;color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.life{font-weight:700;color:#7a5f2a}
+.empty{padding:2rem 1rem;text-align:center;background:var(--paper);color:var(--soft)}
+.how{font-size:.92rem;color:var(--soft);margin:1.4rem 0 2rem;padding-left:1.2rem}
+dialog{border:1px solid var(--navy);border-top:4px solid var(--gold);background:var(--paper);color:var(--ink);padding:22px;width:min(440px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(11,23,47,.6)}
+dialog h2{font:700 1.3rem/1.4 var(--title);margin:0;color:var(--navy)}
+dialog .row{display:flex;gap:8px;margin-top:1.3rem}
+dialog .row .solid{flex:1}
+.check{display:flex;align-items:center;gap:.6rem;margin-top:1.1rem;font-weight:700}
+.check input{width:22px;height:22px}
+@media(max-width:680px){
+  .find{grid-template-columns:1fr 1fr 1fr}.find input{grid-column:1/-1}
+  .find select{padding:0 .3rem;font-size:.95rem}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:3.2em 1fr auto;border-bottom:1px solid var(--line);padding:.45rem .7rem;align-items:center}
+  td{border:0;padding:0 .3rem 0 0;font-size:.93rem}
+  .seq{display:none}.num{grid-row:1/3}.nm{grid-column:2;grid-row:1}.fee{grid-column:3;grid-row:1;padding:0}
+  .dept{grid-column:2;grid-row:2}.kind{grid-column:3;grid-row:2;text-align:right;padding:0}.band{display:none}
+  .band.on{display:block;grid-column:2/4;grid-row:3}.band.on::before{content:"밴드 가입 "}
+}
+@media print{header .btn,.find,.tools,.state,.how{display:none!important}body{background:#fff;font-size:11pt}header{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<section class="lock" id="lock">
+  <form id="lockForm">
+    <p class="org">명지대학원 보안·안보학과 총동문회</p>
+    <h1>회원 명단 관리</h1>
+    <p class="small" id="lockHelp"></p>
+    <label>암호<input type="password" id="pw" autocomplete="current-password" required></label>
+    <label id="pw2Box">암호 확인<input type="password" id="pw2" autocomplete="new-password"></label>
+    <button class="big" id="lockBtn"></button>
+    <p class="msg" id="lockMsg" role="alert"></p>
+    <button type="button" class="text" id="restoreBtn">백업 파일로 열기</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header><div class="in"><div><p class="org">명지대학원 보안·안보학과 총동문회</p><h1>회원 명단 관리</h1></div><button class="btn" id="lockNow">잠그기</button></div></header>
+  <main class="in">
+    <dl class="sum" id="sum"></dl>
+    <div class="find">
+      <input type="search" id="q" placeholder="이름 또는 번호 찾기" aria-label="이름 또는 번호 찾기">
+      <select id="fDept" aria-label="학과"></select>
+      <select id="fKind" aria-label="구분"><option value="">구분 전체</option><option value="life">평생회원</option><option value="band">밴드 가입</option><option value="noband">밴드 미가입</option><option value="nofee">회비 기록 없음</option><option value="out">동문회 미가입</option></select>
+      <select id="sort" aria-label="정렬"><option value="">명단 순서</option><option value="name">이름순</option><option value="no">번호순</option></select>
+    </div>
+    <div class="tools">
+      <button class="btn solid" id="add">회원 추가</button>
+      <button class="btn" id="imp">엑셀 불러오기</button>
+      <button class="btn" id="exp">엑셀로 저장</button>
+      <button class="btn" id="bak">암호화 백업</button>
+      <button class="btn" id="chg">암호 변경</button>
+      <button class="btn" id="prt">인쇄</button>
+    </div>
+    <p class="state" id="state" role="status"></p>
+    <div id="list"></div>
+    <ul class="how">
+      <li>이름을 누르면 수정하거나 삭제할 수 있고, 고친 내용은 바로 암호화되어 이 기기의 브라우저에 저장됩니다.</li>
+      <li>다른 기기에서 쓰려면 ‘암호화 백업’ 파일을 옮긴 뒤 첫 화면의 ‘백업 파일로 열기’를 누르세요. 기기끼리 자동으로 맞춰지지는 않습니다.</li>
+      <li>브라우저 기록을 지우면 저장된 명단도 지워집니다. 고친 뒤에는 백업을 받아 두세요.</li>
+      <li>‘엑셀로 저장’한 파일에는 암호가 걸리지 않습니다. 보관에 주의하세요.</li>
+      <li>10분 동안 쓰지 않으면 자동으로 잠깁니다. 암호를 잊으면 명단을 되살릴 수 없습니다.</li>
+    </ul>
+  </main>
+</div>
+
+<dialog id="editDlg"><form id="editForm">
+  <h2 id="editTitle"></h2>
+  <label class="field">이름<input id="eName" maxlength="40" required></label>
+  <label class="field">회원 번호<input id="eNo" maxlength="20"></label>
+  <label class="field">학과·소속<input id="eDept" list="depts" maxlength="40"></label><datalist id="depts"></datalist>
+  <label class="field">회비 납부<input id="eFee" maxlength="60" placeholder="예: 100000"></label>
+  <label class="check"><input type="checkbox" id="eLife">평생회원</label>
+  <label class="check"><input type="checkbox" id="eBand">밴드 가입</label>
+  <div class="row"><button class="btn solid">저장</button><button type="button" class="btn red" id="eDel">삭제</button><button type="button" class="btn" data-close>취소</button></div>
+</form></dialog>
+<dialog id="pwDlg"><form id="pwForm">
+  <h2>암호 변경</h2>
+  <label class="field">지금 암호<input type="password" id="cOld" autocomplete="current-password" required></label>
+  <label class="field">새 암호 (8자 이상, 글자와 숫자 섞어서)<input type="password" id="cNew" autocomplete="new-password" required></label>
+  <label class="field">새 암호 확인<input type="password" id="cNew2" autocomplete="new-password" required></label>
+  <p class="msg" id="cMsg" role="alert"></p>
+  <div class="row"><button class="btn solid">변경</button><button type="button" class="btn" data-close>취소</button></div>
+</form></dialog>
+<dialog id="askDlg"><h2 id="askText"></h2><div class="row"><button class="btn solid" id="askYes"></button><button class="btn" data-close>취소</button></div></dialog>
+<input type="file" id="xlsxFile" accept=".xlsx" hidden><input type="file" id="bakFile" accept=".json" hidden>
+
+<script>
+'use strict';
+var SEED=null;
+var KEY='mju2026-members-vault', ITER=600000, IDLE=10*60*1000;
+var $=function(id){return document.getElementById(id)};
+var enc=new TextEncoder(), dec=new TextDecoder();
+var vault=null, key=null, members=[], editing=null, timer=null, saving=Promise.resolve();
+
+/* 암호화: 암호 → PBKDF2 → AES-GCM */
+function b64(b){var s='';new Uint8Array(b).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)}
+function unb64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function derive(pw,salt,iter){
+  var k=await crypto.subtle.importKey('raw',enc.encode(pw.normalize('NFC')),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:iter},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(k,salt,data){
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  var ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,enc.encode(JSON.stringify(data)));
+  return {app:'mju-members',v:1,iter:ITER,salt:salt,iv:b64(iv),ct:b64(ct),at:new Date().toISOString()};
+}
+async function openVault(v,pw){
+  var k=await derive(pw,unb64(v.salt),v.iter);
+  var d=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(v.iv)},k,unb64(v.ct));
+  return {key:k,members:JSON.parse(dec.decode(d)).members};
+}
+function validVault(v){return v&&v.app==='mju-members'&&v.v===1&&v.iter===ITER&&typeof v.salt==='string'&&typeof v.iv==='string'&&typeof v.ct==='string'}
+function readStore(){try{var v=JSON.parse(localStorage.getItem(KEY));return validVault(v)?v:null}catch(e){return null}}
+function writeStore(v){try{localStorage.setItem(KEY,JSON.stringify(v));return true}catch(e){return false}}
+function weak(p){return p.length<8||/^\d+$/.test(p)||/^(.)\1+$/.test(p)}
+
+function state(t,err){$('state').textContent=t;$('state').className='state'+(err?' err':'')}
+function save(note){
+  var snap=members.slice(), k=key, salt=vault.salt;
+  saving=saving.then(async function(){
+    var v=await seal(k,salt,{members:snap});
+    if(key!==k) return;
+    vault=v;
+    if(writeStore(v)) state(note+' 이 기기에 암호화해 저장했습니다.');
+    else state(note+' 이 브라우저에는 저장할 수 없습니다. 닫기 전에 ‘암호화 백업’을 받으세요.',true);
+  }).catch(function(){state('저장하지 못했습니다. ‘엑셀로 저장’으로 내용을 남겨 두세요.',true)});
+  return saving;
+}
+
+/* 잠금 화면 */
+function showLock(msg){
+  key=null;members=[];editing=null;clearTimeout(timer);
+  document.querySelectorAll('dialog[open]').forEach(function(d){d.close()});
+  ['pw','pw2','cOld','cNew','cNew2','q'].forEach(function(i){$(i).value=''});
+  $('list').replaceChildren();$('sum').replaceChildren();
+  vault=vault||readStore()||SEED;
+  var first=!vault;
+  $('app').hidden=true;$('lock').hidden=false;
+  $('pw2Box').hidden=!first;$('pw2').required=first;
+  $('lockHelp').textContent=first?'처음 사용하는 기기입니다. 명단을 잠글 암호를 정해 주세요. 8자 이상, 글자와 숫자를 섞어야 합니다.':'암호를 입력하면 명단이 열립니다.';
+  $('lockBtn').textContent=first?'암호 정하고 시작':'열기';$('lockBtn').disabled=false;
+  $('lockMsg').textContent=msg||'';$('pw').focus();
+}
+async function lockNow(msg){await saving;showLock(msg)}
+function touch(){if(!key)return;clearTimeout(timer);timer=setTimeout(function(){lockNow('10분 동안 쓰지 않아 잠갔습니다.')},IDLE)}
+['pointerdown','keydown','scroll'].forEach(function(e){addEventListener(e,touch,{passive:true})});
+function enter(){$('lock').hidden=true;$('app').hidden=false;$('pw').value=$('pw2').value='';render();touch()}
+$('lockForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();var p=$('pw').value,m=$('lockMsg');
+  if(!vault){
+    if(weak(p)){m.textContent='8자 이상, 글자와 숫자를 섞어 주세요.';return}
+    if(p!==$('pw2').value){m.textContent='두 암호가 서로 다릅니다.';return}
+  }
+  $('lockBtn').disabled=true;m.textContent='확인 중…';
+  try{
+    if(!vault){
+      var salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+      key=await derive(p,unb64(salt),ITER);members=[];vault={salt:salt};
+      enter();await save('새 명단을 만들었습니다.');
+    }else{
+      var o=await openVault(vault,p);key=o.key;members=o.members;enter();
+      state(vault.at?'마지막 저장 '+new Date(vault.at).toLocaleString('ko-KR'):'');
+    }
+  }catch(e){m.textContent='암호가 맞지 않습니다.';$('pw').select()}
+  $('lockBtn').disabled=false;
+});
+$('lockNow').onclick=function(){lockNow()};
+addEventListener('storage',function(e){if(e.key===KEY&&key){vault=null;showLock('다른 창에서 명단이 바뀌어 잠갔습니다. 다시 열어 주세요.')}});
+
+/* 확인 창 */
+function ask(text,yes){return new Promise(function(res){
+  var d=$('askDlg');$('askText').textContent=text;$('askYes').textContent=yes;var ok=false;
+  $('askYes').onclick=function(){ok=true;d.close()};d.onclose=function(){res(ok)};d.showModal();
+})}
+document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+
+/* 목록 */
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function isOut(m){return m.no==='미가입'}
+function fee(s){return /^\d+$/.test(s)?Number(s).toLocaleString('ko-KR')+'원':s}
+function depts(){return Array.from(new Set(members.map(function(m){return m.dept}).filter(Boolean)))}
+function counts(){
+  var inn=members.filter(function(m){return !isOut(m)});
+  return {total:inn.length,life:inn.filter(function(m){return m.life}).length,band:inn.filter(function(m){return m.band}).length,
+    out:members.length-inn.length,by:depts().map(function(d){return [d,inn.filter(function(m){return m.dept===d}).length]})};
+}
+function visible(){
+  var q=$('q').value.replace(/\s/g,''),d=$('fDept').value,k=$('fKind').value,s=$('sort').value;
+  var l=members.filter(function(m){
+    if(q&&m.name.replace(/\s/g,'').indexOf(q)<0&&m.no!==q)return false;
+    if(d&&m.dept!==d)return false;
+    return !k||(k==='life'&&m.life)||(k==='band'&&m.band)||(k==='noband'&&!m.band)||(k==='nofee'&&!m.fee)||(k==='out'&&isOut(m));
+  });
+  if(s==='name')l.sort(function(a,b){return a.name.localeCompare(b.name,'ko')});
+  if(s==='no')l.sort(function(a,b){return (parseInt(a.no,10)||1e9)-(parseInt(b.no,10)||1e9)});
+  return l;
+}
+function render(){
+  var c=counts(),cur=$('fDept').value,ds=depts();
+  var items=[['총원',c.total],['평생회원',c.life],['밴드 가입',c.band]].concat(c.by);if(c.out)items.push(['미가입',c.out]);
+  $('sum').replaceChildren.apply($('sum'),items.map(function(i){var d=el('div');d.append(el('dt','',i[0]),el('dd','',i[1]+'명'));return d}));
+  $('fDept').replaceChildren(new Option('학과 전체',''));ds.forEach(function(d){$('fDept').add(new Option(d,d))});$('fDept').value=ds.indexOf(cur)<0?'':cur;
+  $('depts').replaceChildren.apply($('depts'),ds.map(function(d){return new Option(d,d)}));
+  var l=visible();
+  if(!l.length){$('list').replaceChildren(el('p','empty',members.length?'조건에 맞는 회원이 없습니다.':'아직 명단이 비어 있습니다. ‘엑셀 불러오기’로 회원 명단 파일을 고르세요.'));return}
+  var t=el('table'),h=el('thead'),hr=el('tr'),b=el('tbody');
+  [['순서','r'],['번호','r'],['이름',''],['학과·소속',''],['구분',''],['회비 납부','r'],['밴드','']].forEach(function(x){hr.append(el('th',x[1],x[0]))});h.append(hr);
+  l.forEach(function(m,i){
+    var r=el('tr'),n=el('td','nm'),btn=el('button','',m.name);btn.type='button';btn.onclick=function(){edit(m)};n.append(btn);
+    r.append(el('td','seq r',i+1),el('td','num r',m.no),n,el('td','dept',m.dept),el('td','kind life',m.life?'평생회원':''),el('td','fee r',fee(m.fee)),el('td','band'+(m.band?' on':''),m.band?'○':''));
+    b.append(r);
+  });
+  t.append(h,b);$('list').replaceChildren(t);
+}
+['q','fDept','fKind','sort'].forEach(function(i){$(i).addEventListener('input',render)});
+
+/* 추가·수정·삭제 */
+function edit(m){
+  editing=m;$('editTitle').textContent=m?'회원 정보 수정':'회원 추가';$('eDel').hidden=!m;
+  var max=members.reduce(function(a,x){return Math.max(a,parseInt(x.no,10)||0)},0);
+  $('eName').value=m?m.name:'';$('eNo').value=m?m.no:String(max+1);$('eDept').value=m?m.dept:'';$('eFee').value=m?m.fee:'';
+  $('eLife').checked=!!(m&&m.life);$('eBand').checked=!!(m&&m.band);$('editDlg').showModal();$('eName').focus();
+}
+$('add').onclick=function(){edit(null)};
+$('editForm').addEventListener('submit',function(ev){
+  ev.preventDefault();var name=$('eName').value.trim();if(!name)return;
+  var f=$('eFee').value.trim(),n=f.replace(/[,\s원]/g,'');if(/^\d+$/.test(n))f=n;
+  var m={no:$('eNo').value.trim(),name:name,fee:f,life:$('eLife').checked,dept:$('eDept').value.trim(),band:$('eBand').checked};
+  if(editing)members=members.map(function(x){return x===editing?m:x});else members=members.concat(m);
+  var was=editing;$('editDlg').close();render();save(name+(was?' 님 정보를 고쳤습니다.':' 님을 추가했습니다.'));
+});
+$('eDel').onclick=async function(){
+  var m=editing;$('editDlg').close();
+  if(await ask(m.name+' 님을 명단에서 삭제할까요?','삭제')){members=members.filter(function(x){return x!==m});render();save(m.name+' 님을 삭제했습니다.')}
+};
+
+/* 엑셀(.xlsx) 읽기 */
+async function unzip(buf){
+  var d=new DataView(buf),e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('zip');
+  var n=d.getUint16(e+10,true),p=d.getUint32(e+16,true),out={};
+  for(var i=0;i<n;i++){
+    var nl=d.getUint16(p+28,true),name=dec.decode(new Uint8Array(buf,p+46,nl)),lo=d.getUint32(p+42,true);
+    out[name]={m:d.getUint16(p+10,true),at:lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true),len:d.getUint32(p+20,true)};
+    p+=46+nl+d.getUint16(p+30,true)+d.getUint16(p+32,true);
+  }
+  return async function(name){
+    var f=out[name];if(!f)return null;var s=new Blob([new Uint8Array(buf,f.at,f.len)]);
+    if(f.m===8)s=await new Response(s.stream().pipeThrough(new DecompressionStream('deflate-raw')));
+    return new DOMParser().parseFromString(await s.text(),'application/xml');
+  };
+}
+function tags(n,t){return Array.from(n.getElementsByTagNameNS('*',t))}
+function txt(n){return tags(n,'t').filter(function(t){return t.parentNode.localName!=='rPh'}).map(function(t){return t.textContent}).join('')}
+async function readXlsx(buf){
+  var get=await unzip(buf),wb=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels'),ss=await get('xl/sharedStrings.xml');
+  var str=ss?tags(ss,'si').map(txt):[],sheets=tags(wb,'sheet');
+  for(var s=0;s<sheets.length;s++){
+    var id=sheets[s].getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    var r=tags(rel,'Relationship').find(function(x){return x.getAttribute('Id')===id});if(!r)continue;
+    var path=r.getAttribute('Target');path=path[0]==='/'?path.slice(1):'xl/'+path;
+    var doc=await get(path);if(!doc)continue;
+    var rows=tags(doc,'row').map(function(row){var o={};tags(row,'c').forEach(function(c){
+      var v=tags(c,'v')[0],t=c.getAttribute('t'),x=t==='s'?(v?str[+v.textContent]:''):t==='inlineStr'?txt(c):v?v.textContent:'';
+      o[c.getAttribute('r').replace(/\d+/g,'')]=(x||'').trim();});return o});
+    var got=toMembers(rows);if(got)return got;
+  }
+  return null;
+}
+function toMembers(rows){
+  var names={no:['번호','회원번호'],name:['이름','성명','성함'],fee:['회비납부','회비'],life:['회원구분','구분'],dept:['학과','소속','전공'],band:['밴드가입','밴드']};
+  for(var i=0;i<rows.length;i++){
+    var col={};Object.keys(rows[i]).forEach(function(c){var h=rows[i][c].replace(/\s/g,'');Object.keys(names).forEach(function(k){if(names[k].indexOf(h)>-1)col[k]=c})});
+    if(!col.name)continue;
+    var g=function(r,k){return col[k]&&r[col[k]]||''};
+    return rows.slice(i+1).filter(function(r){return g(r,'name')}).map(function(r){
+      var f=g(r,'fee'),n=f.replace(/[,\s원]/g,'');
+      return {no:g(r,'no'),name:g(r,'name'),fee:/^\d+$/.test(n)?n:f,life:g(r,'life').indexOf('평생')>-1,dept:g(r,'dept'),band:/^(○|O|o|Y|y|예|가입|◯|●)$/.test(g(r,'band'))};
+    });
+  }
+  return null;
+}
+$('imp').onclick=function(){$('xlsxFile').click()};
+$('xlsxFile').onchange=async function(){
+  var f=this.files[0];this.value='';if(!f)return;var got=null;
+  try{got=await readXlsx(await f.arrayBuffer())}catch(e){}
+  if(!key)return;
+  if(!got||!got.length){state('명단을 읽지 못했습니다. ‘이름’ 칸이 있는 .xlsx 파일인지 확인해 주세요.',true);return}
+  if(members.length&&!await ask('지금 명단 '+members.length+'명을 지우고 파일의 '+got.length+'명으로 바꿀까요?','바꾸기'))return;
+  members=got;render();save(got.length+'명을 불러왔습니다.');
+};
+
+/* 엑셀(.xlsx) 쓰기: 원래 파일과 같은 칸 배치 */
+var CRC=Array.from({length:256},function(_,n){for(var k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function crc(b){var c=~0;for(var i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return ~c>>>0}
+function zip(files){
+  var parts=[],cen=[],off=0;
+  Object.keys(files).forEach(function(n){
+    var nb=enc.encode(n),b=enc.encode(files[n]),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46)),k=crc(b);
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,33,true);h.setUint32(14,k,true);h.setUint32(18,b.length,true);h.setUint32(22,b.length,true);h.setUint16(26,nb.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,33,true);c.setUint32(16,k,true);c.setUint32(20,b.length,true);c.setUint32(24,b.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+    parts.push(h,nb,b);cen.push(c,nb);off+=30+nb.length+b.length;
+  });
+  var cl=cen.reduce(function(a,x){return a+x.byteLength},0),e=new DataView(new ArrayBuffer(22)),n=Object.keys(files).length;
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,n,true);e.setUint16(10,n,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+  return new Blob(parts.concat(cen,[e]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function makeXlsx(){
+  var X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/';
+  function esc(s){return String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+  function cell(r,v,s){if(v===''||v==null)return '<c r="'+r+'" s="'+s+'"/>';return /^\d{1,15}$/.test(v)?'<c r="'+r+'" s="'+s+'"><v>'+v+'</v></c>':'<c r="'+r+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>'}
+  function row(n,vals,st,ht){return '<row r="'+n+'"'+(ht?' ht="'+ht+'" customHeight="1"':'')+'>'+vals.map(function(v,i){return cell('ABCDEFG'[i]+n,v,Array.isArray(st)?st[i]:st)}).join('')+'</row>'}
+  var c=counts(),d=new Date(),day=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+'.';
+  var info='총원 : '+c.total+'명(평생회원 : '+c.life+'명, 밴드가입 : '+c.band+'명) '+day+'\n'+c.by.map(function(b){return b[0]+' : '+b[1]+'명'}).join(', ');
+  var rows='<row r="1" ht="30" customHeight="1">'+cell('A1','보안안보학과 총동문회 회원 명단',1)+'</row><row r="3" ht="40" customHeight="1">'+cell('B3',info,2)+'</row>'+row(5,['연번','번호','이름','회비납부','회원구분','학과','밴드가입'],3);
+  members.forEach(function(m,i){rows+=row(6+i,[String(i+1),m.no,m.name,m.fee,m.life?'평생회원':'',m.dept,m.band?'○':''],[4,4,4,5,4,4,4])});
+  var bd='<border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border>';
+  function xf(f,fl,b,num,al){return '<xf numFmtId="'+num+'" fontId="'+f+'" fillId="'+fl+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+al+'" vertical="center" wrapText="1"/></xf>'}
+  return zip({
+    '[Content_Types].xml':X+'<Types xmlns="'+P+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels':X+'<Relationships xmlns="'+P+'relationships"><Relationship Id="rId1" Type="'+R+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':X+'<workbook xmlns="'+M+'" xmlns:r="'+R+'"><sheets><sheet name="회원명단" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':X+'<Relationships xmlns="'+P+'relationships"><Relationship Id="rId1" Type="'+R+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+R+'/styles" Target="styles.xml"/></Relationships>',
+    'xl/styles.xml':X+'<styleSheet xmlns="'+M+'"><fonts count="3"><font><sz val="11"/><name val="맑은 고딕"/></font><font><b/><sz val="18"/><name val="맑은 고딕"/></font><font><b/><sz val="11"/><name val="맑은 고딕"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEEAE2"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'+bd+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(1,0,0,0,'center')+xf(0,0,0,0,'left')+xf(2,2,1,0,'center')+xf(0,0,1,0,'center')+xf(0,0,1,3,'right')+'</cellXfs></styleSheet>',
+    'xl/worksheets/sheet1.xml':X+'<worksheet xmlns="'+M+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="8" customWidth="1"/><col min="3" max="3" width="13" customWidth="1"/><col min="4" max="4" width="22" customWidth="1"/><col min="5" max="7" width="13" customWidth="1"/></cols><sheetData>'+rows+'</sheetData><mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="B3:G3"/></mergeCells></worksheet>'
+  });
+}
+function stamp(){var d=new Date();return String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+function download(blob,name){var a=el('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},10000)}
+$('exp').onclick=function(){download(makeXlsx(),'총동문회 회원명단'+stamp()+'.xlsx');state('엑셀 파일을 내려받았습니다. 이 파일에는 암호가 걸리지 않습니다.')};
+$('prt').onclick=function(){print()};
+
+/* 백업·복원·암호 변경 */
+$('bak').onclick=async function(){await saving;if(!key)return;var v=await seal(key,vault.salt,{members:members});download(new Blob([JSON.stringify(v)],{type:'application/json'}),'회원명단_암호화백업'+stamp()+'.json');state('백업을 내려받았습니다. 지금 암호로 열 수 있습니다.')};
+$('restoreBtn').onclick=function(){$('bakFile').click()};
+$('bakFile').onchange=async function(){
+  var f=this.files[0];this.value='';if(!f)return;var v=null;try{v=JSON.parse(await f.text())}catch(e){}
+  if(!validVault(v)){$('lockMsg').textContent='백업 파일이 아닙니다.';return}
+  var p=$('pw').value;if(!p){$('lockMsg').textContent='백업을 만들 때 쓴 암호를 먼저 입력한 뒤 파일을 골라 주세요.';return}
+  $('lockMsg').textContent='확인 중…';var o;
+  try{o=await openVault(v,p)}catch(e){$('lockMsg').textContent='이 백업의 암호가 맞지 않습니다.';return}
+  if(readStore()&&!await ask('이 기기에 저장된 명단을 백업의 '+o.members.length+'명으로 바꿀까요?','바꾸기')){$('lockMsg').textContent='';return}
+  vault=v;key=o.key;members=o.members;enter();save('백업에서 '+members.length+'명을 열었습니다.');
+};
+$('chg').onclick=function(){$('pwForm').reset();$('cMsg').textContent='';$('pwDlg').showModal()};
+$('pwForm').addEventListener('submit',async function(ev){
+  ev.preventDefault();var m=$('cMsg'),n=$('cNew').value;
+  if(weak(n)){m.textContent='새 암호는 8자 이상, 글자와 숫자를 섞어 주세요.';return}
+  if(n!==$('cNew2').value){m.textContent='새 암호 두 칸이 서로 다릅니다.';return}
+  m.textContent='확인 중…';await saving;
+  try{await openVault(vault,$('cOld').value)}catch(e){m.textContent='지금 암호가 맞지 않습니다.';return}
+  var salt=b64(crypto.getRandomValues(new Uint8Array(16)));key=await derive(n,unb64(salt),ITER);vault={salt:salt};
+  $('pwDlg').close();$('pwForm').reset();save('암호를 바꿨습니다. 예전 백업은 예전 암호로 열립니다.');
+});
+if(!window.crypto||!crypto.subtle){$('lockForm').textContent='이 브라우저에서는 열 수 없습니다. 최신 Chrome, Edge, Safari로 열어 주세요.'}else showLock();
+</script>
+</body>
+</html>
